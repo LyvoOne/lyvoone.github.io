@@ -1,0 +1,214 @@
+/* Lyvo One – Magazin-Prototyp */
+(function () {
+  'use strict';
+
+  /* ── Soft Scroll: weiches, nachlaufendes Scrollen (Lenis). Ohne Bibliothek oder bei
+        „Bewegung reduzieren“ bleibt es beim normalen Scrollen. ── */
+  var easeOut = function (t) { return 1 - Math.pow(1 - t, 4); };
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var lenis = null;
+  if (window.Lenis && !reduced) {
+    lenis = new window.Lenis({ duration: 1.1, easing: easeOut, smoothWheel: true });
+    var raf = function (time) { lenis.raf(time); requestAnimationFrame(raf); };
+    requestAnimationFrame(raf);
+  }
+  var header = document.querySelector('.header');
+  var headerHeight = function () { return header ? header.offsetHeight : 0; };
+  var softScrollTo = function (el) {
+    // Der Header ist sticky – Sprungziele landen knapp darunter.
+    if (lenis) lenis.scrollTo(el, { offset: -(headerHeight() + 32), duration: 1.4, easing: easeOut });
+    else el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+  };
+
+  /* ── Übersicht: Themenfilter + Suche ── */
+  var grid = document.getElementById('teasers');
+  if (grid) {
+    var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+    var cards = Array.prototype.slice.call(grid.querySelectorAll('.teaser'));
+    var empty = grid.querySelector('.teasers__empty');
+    var search = document.querySelector('.search input');
+    var active = 'alle';
+
+    var applyFilter = function () {
+      var q = search ? search.value.trim().toLowerCase() : '';
+      var shown = 0;
+      cards.forEach(function (card) {
+        var matchCat = active === 'alle' || card.dataset.cat === active;
+        var matchText = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
+        card.hidden = !(matchCat && matchText);
+        if (!card.hidden) shown++;
+      });
+      empty.hidden = shown > 0;
+    };
+
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        active = chip.dataset.filter;
+        chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c === chip)); });
+        applyFilter();
+      });
+    });
+    if (search) search.addEventListener('input', applyFilter);
+  }
+
+  /* ── Artikel: Inhaltsverzeichnis (Desktop sticky rechts, Mobile sticky unten) ── */
+  var body = document.querySelector('.abody');
+  var chapters = Array.prototype.slice.call(document.querySelectorAll('[data-toc]'));
+  if (body && chapters.length) {
+    var tocList = document.querySelector('.toc__list');
+    var mindex = document.querySelector('.mindex');
+    var mBar = mindex.querySelector('.mindex__bar');
+    var mLabel = mindex.querySelector('.mindex__label');
+    var mList = mindex.querySelector('.mindex__list');
+    var DEFAULT_LABEL = 'Inhalt';
+    var links = [];
+
+    chapters.forEach(function (el, i) {
+      var title = el.dataset.toc || el.textContent.trim();
+      if (!el.id) el.id = 'kapitel-' + (i + 1);
+      [[tocList, 'toc__link'], [mList, 'mindex__link']].forEach(function (pair) {
+        var li = document.createElement('li');
+        var a = document.createElement('a');
+        a.className = pair[1];
+        a.href = '#' + el.id;
+        a.textContent = title;
+        a.dataset.index = i;
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          history.replaceState(null, '', '#' + el.id);
+          softScrollTo(el);
+        });
+        li.appendChild(a);
+        pair[0].appendChild(li);
+        links.push(a);
+      });
+    });
+
+    var setOpen = function (open) {
+      mindex.classList.toggle('is-open', open);
+      mBar.setAttribute('aria-expanded', String(open));
+      updateLabel();
+    };
+
+    var current = -1;
+    var updateLabel = function () {
+      var open = mindex.classList.contains('is-open');
+      mLabel.textContent = open || current < 0
+        ? DEFAULT_LABEL
+        : (chapters[current].dataset.toc || chapters[current].textContent.trim());
+    };
+
+    var setCurrent = function (i) {
+      if (i === current) return;
+      current = i;
+      links.forEach(function (a) {
+        if (Number(a.dataset.index) === i) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+      updateLabel();
+    };
+
+    // Lesefortschritt: startet, sobald die Zusammenfassung unter dem Header verschwunden ist,
+    // und steht auf 100 %, wenn „Fehler gefunden?“ am unteren Fensterrand ankommt.
+    var progress = document.querySelector('.progress');
+    var summary = document.querySelector('.box--summary');
+    var ending = document.querySelector('.mistake');
+    var updateProgress = function (vh) {
+      if (!progress) return;
+      var y = window.scrollY;
+      var start = summary ? summary.getBoundingClientRect().bottom + y - headerHeight() : 0;
+      var end = ending
+        ? ending.getBoundingClientRect().top + y - vh
+        : document.documentElement.scrollHeight - vh;
+      var p = end > start ? Math.min(1, Math.max(0, (y - start) / (end - start))) : (y >= end ? 1 : 0);
+      progress.style.setProperty('--progress', p.toFixed(4));
+      progress.setAttribute('aria-valuenow', Math.round(p * 100));
+    };
+
+    var hero = document.querySelector('.hero');
+    var ticking = false;
+    var update = function () {
+      ticking = false;
+      var vh = window.innerHeight;
+      updateProgress(vh);
+      // Header wechselt in die helle Variante, sobald das Titelbild unter ihm ankommt.
+      if (hero) header.classList.toggle('is-light', hero.getBoundingClientRect().top <= headerHeight());
+      // Aktiv ist das letzte Kapitel, dessen Überschrift die Leselinie passiert hat.
+      var line = headerHeight() + Math.min(200, vh * 0.3);
+      var idx = -1;
+      for (var i = 0; i < chapters.length; i++) {
+        if (chapters[i].getBoundingClientRect().top <= line) idx = i;
+        else break;
+      }
+      setCurrent(idx);
+
+      // Mobile-Leiste nur zeigen, solange der Artikeltext im Viewport ist.
+      var r = body.getBoundingClientRect();
+      var visible = r.top < vh * 0.6 && r.bottom > vh * 0.5;
+      mindex.classList.toggle('is-visible', visible);
+      if (!visible && mindex.classList.contains('is-open')) setOpen(false);
+    };
+    var onScroll = function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
+
+    mBar.addEventListener('click', function () {
+      setOpen(!mindex.classList.contains('is-open'));
+    });
+    mList.addEventListener('click', function (e) {
+      if (e.target.closest('a')) setOpen(false);
+    });
+    document.addEventListener('click', function (e) {
+      if (mindex.classList.contains('is-open') && !mindex.contains(e.target)) setOpen(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && mindex.classList.contains('is-open')) { setOpen(false); mBar.focus(); }
+    });
+  }
+
+  /* ── Teilen ── */
+  Array.prototype.slice.call(document.querySelectorAll('[data-share]')).forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var data = { title: document.title, url: location.href };
+      if (navigator.share) navigator.share(data).catch(function () {});
+      else if (navigator.clipboard) navigator.clipboard.writeText(data.url).catch(function () {});
+    });
+  });
+
+  /* ── Artikel teilen: Link kopieren, Check + Tooltip für 3 s ── */
+  Array.prototype.slice.call(document.querySelectorAll('[data-copy-link]')).forEach(function (btn) {
+    var wrap = btn.closest('.share');
+    var tip = wrap.querySelector('.share__tip');
+    var timer = null;
+    btn.addEventListener('click', function () {
+      if (navigator.clipboard) navigator.clipboard.writeText(location.href).catch(function () {});
+      tip.textContent = 'Link kopiert';
+      wrap.classList.add('is-copied');
+      clearTimeout(timer);
+      timer = setTimeout(function () { wrap.classList.remove('is-copied'); }, 3000);
+    });
+  });
+
+  /* ── Formular „Fehler gefunden?“ ── */
+  var form = document.getElementById('mistake-form');
+  if (form) {
+    var field = form.querySelector('.field--required');
+    var text = field.querySelector('textarea');
+    text.addEventListener('input', function () { field.classList.remove('is-error'); });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!text.value.trim()) {
+        field.classList.add('is-error');
+        text.focus();
+        return;
+      }
+      form.hidden = true;
+      var sent = document.getElementById('mistake-sent');
+      sent.hidden = false;
+      sent.focus();
+    });
+  }
+})();
