@@ -26,7 +26,8 @@
 
   function showSuccess(email) {
     success.textContent =
-      "Die Anmeldung zu unserem Newsletter mit der E-Mail Adresse " + email + " war erfolgreich.";
+      "Wir haben dir gerade eine E-Mail an " + email + " geschickt. Bitte bestätige darin deine Anmeldung. " +
+      "Falls nichts angekommen ist, schau bitte auch in deinem Spam-Ordner nach.";
     form.hidden = true;
     success.hidden = false;
   }

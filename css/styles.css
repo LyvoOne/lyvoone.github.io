@@ -8,20 +8,20 @@
    ========================================================================== */
 :root {
   /* color */
-  --color-dark: #1f141e;
-  --color-dark-subtle: rgb(31 20 30 / 0.7);
-  --color-dark-muted: rgb(31 20 30 / 0.4);
-  --color-dark-20: rgb(31 20 30 / 0.2);
-  --color-dark-10: rgb(31 20 30 / 0.1);
-  --color-dark-5: rgb(31 20 30 / 0.05);
-  --color-dark-0: rgb(31 20 30 / 0);
-  --color-light: #ffffff;
-  --color-light-subtle: rgb(255 255 255 / 0.6);
-  --color-light-muted: rgb(255 255 255 / 0.4);
-  --color-light-20: rgb(255 255 255 / 0.2);
-  --color-light-10: rgb(255 255 255 / 0.15);
-  --color-light-5: rgb(255 255 255 / 0.05);
-  --color-light-0: rgb(255 255 255 / 0);
+  --color-dark: #1e0720;
+  --color-dark-subtle: rgb(30 7 32 / 0.7);
+  --color-dark-muted: rgb(30 7 32 / 0.4);
+  --color-dark-20: rgb(30 7 32 / 0.2);
+  --color-dark-10: rgb(30 7 32 / 0.1);
+  --color-dark-5: rgb(30 7 32 / 0.05);
+  --color-dark-0: rgb(30 7 32 / 0);
+  --color-light: #f2f2f2;
+  --color-light-subtle: rgb(242 242 242 / 0.6);
+  --color-light-muted: rgb(242 242 242 / 0.4);
+  --color-light-20: rgb(242 242 242 / 0.2);
+  --color-light-10: rgb(242 242 242 / 0.15);
+  --color-light-5: rgb(242 242 242 / 0.05);
+  --color-light-0: rgb(242 242 242 / 0);
   --color-error: #b14945;
 
   /* spacing */
@@ -67,9 +67,8 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  /* Seitenhintergrund: color/dark-10 über color/light */
+  /* Seitenhintergrund: color/light */
   background-color: var(--color-light);
-  background-image: linear-gradient(var(--color-dark-10), var(--color-dark-10));
 }
 
 body,
@@ -274,6 +273,11 @@ body {
   font-size: var(--font-size-meta);
   line-height: var(--line-height);
   color: var(--color-error);
+}
+
+/* Lange E-Mail-Adressen dürfen umbrechen */
+.newsletter__success {
+  overflow-wrap: anywhere;
 }
 
 [hidden] {
