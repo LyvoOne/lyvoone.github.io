@@ -398,6 +398,7 @@
   .hteam { padding-block: 0; }
   .hteam__card { border-radius: 0; padding: 48px 16px; }
   .hteam__in { gap: 24px; }
+  .hteam__avatar { width: 64px; height: 64px; } /* Figma 11137:9190 */
   .hteam__name { font-size: 14px; } /* interface/xs-bold, Rolle xs-regular */
   .hteam__name span { font-weight: 400; }
 
@@ -406,7 +407,6 @@
   .htrust__cols { gap: 32px; }
   .htrust__img { aspect-ratio: 370 / 493; }
   .htrust__img img { object-position: 28% 50%; }
-  .hvalues { padding-inline: 16px; }
   .hvalue { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-block: 24px; }
   .hvalue__text { font-size: 14px; }
 
@@ -414,6 +414,6 @@
   .hnews, .home > footer { background: var(--primary-5); }
   .hnews__in { gap: 24px; padding-block: 96px 48px; } /* Figma 11137:9218 */
   .hnews__form { padding-inline: 16px; } /* Figma 11137:9222: Formular 16px eingerückt */
-  .hnews__field .field__label { font-size: 12px; letter-spacing: 1.2px; } /* caps/m */
+  .hnews__field .field__label { font-size: 10px; letter-spacing: 1px; } /* caps/s */
   .hnews__field .field__control { height: 48px; }
 }
