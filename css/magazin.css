@@ -749,7 +749,7 @@ textarea.field__control { height: 136px; padding-block: 7px; resize: vertical; }
 @media (max-width: 767px) {
   :root { --gutter: 16px; --header-h: 76px; }
 
-  .h1 { font-size: 40px; line-height: 1.1; } /* Figma: 40/1.1 (Artikel-Kopf 9124:755, Magazin-Intro 9146:3392) */
+  .h1 { font-size: 40px; line-height: 1.1; letter-spacing: -0.8px; } /* Erode 40/1.1/-2 % wie heading/m (Artikel-Kopf 9124:717, Magazin-Intro 9146:3392) */
   .h2 { font-size: 36px; letter-spacing: -0.72px; }
 
   .header__in { gap: 16px; padding-block: 16px; }
@@ -775,10 +775,11 @@ textarea.field__control { height: 136px; padding-block: 7px; resize: vertical; }
   footer:not(.footer) .footer__in { align-items: center; padding-block: 24px; }
   footer:not(.footer) .footer__links { justify-content: center; }
 
-  /* Artikel-Kopf (Figma 9124:755): Titel, Datum und Lesezeit, Intro, Autorin – je 24px Abstand.
-     Ohne Zurück-Link und ohne Teilen-Button. */
+  /* Artikel-Kopf (Figma 9124:717): Zurück-Link, Titel, Datum und Lesezeit, Intro, Autorin –
+     je 24px Abstand. Ohne Teilen-Button. */
   .ahead__in { display: flex; flex-direction: column; gap: 24px; padding-block: 24px; }
-  .ahead__back, .ahead__share { display: none; }
+  .ahead__share { display: none; }
+  .ahead__back { order: 0; align-self: flex-start; margin-bottom: 0; }
   .ahead__title { order: 1; }
   .ahead__meta { order: 2; align-items: flex-start; margin-top: 0; }
   .ahead__lead { order: 3; }
