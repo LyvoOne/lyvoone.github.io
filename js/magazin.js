@@ -21,6 +21,58 @@
     else el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
   };
 
+  /* ── Mobile-Navigation (Figma 11137:10427): vollflächiges Menü in Highlight. Öffnet sich als
+        Kreis aus dem Menü-Button heraus, die Einträge rücken gestaffelt nach. ── */
+  var menuBtn = document.querySelector('.header__menu');
+  if (menuBtn && header) {
+    var mnav = document.createElement('div');
+    mnav.className = 'mnav';
+    mnav.id = 'mnav';
+    mnav.setAttribute('role', 'dialog');
+    mnav.setAttribute('aria-modal', 'true');
+    mnav.setAttribute('aria-label', 'Menü');
+    mnav.inert = true;
+    var items = Array.prototype.map.call(header.querySelectorAll('.header__nav .header-item'), function (a, i) {
+      var cur = a.getAttribute('aria-current') ? ' aria-current="page"' : '';
+      return '<a class="mnav__link" style="--i:' + i + '" href="' + a.getAttribute('href') + '"' + cur + '>' + a.textContent.trim() + '</a>';
+    }).join('');
+    mnav.innerHTML =
+      '<div class="mnav__bar"><button class="iconbtn iconbtn--inv mnav__close" type="button" aria-label="Menü schließen">' +
+      '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18"/><path d="M6 6L18 18"/></svg></button></div>' +
+      '<nav class="mnav__links" aria-label="Hauptnavigation">' + items + '</nav>' +
+      '<nav class="mnav__legal" aria-label="Rechtliches" style="--i:' + (items ? header.querySelectorAll('.header__nav .header-item').length : 0) + '">' +
+      '<a class="linkbtn caps caps--s" href="#">Datenschutzerklärung</a>' +
+      '<a class="linkbtn caps caps--s" href="impressum.html"' + (/impressum\.html$/.test(location.pathname) ? ' aria-current="page"' : '') + '>Impressum</a></nav>';
+    document.body.appendChild(mnav);
+    menuBtn.setAttribute('aria-controls', 'mnav');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    var mClose = mnav.querySelector('.mnav__close');
+    var others = function () { return Array.prototype.filter.call(document.body.children, function (el) { return el !== mnav && el.tagName !== 'SCRIPT'; }); };
+    var setMenu = function (open) {
+      if (open === mnav.classList.contains('is-open')) return;
+      if (open) {
+        // Kreis beginnt in der Mitte des Menü-Buttons und reicht bis in die entfernteste Ecke
+        var b = menuBtn.getBoundingClientRect();
+        var cx = b.left + b.width / 2, cy = b.top + b.height / 2;
+        mnav.style.setProperty('--mx', cx + 'px');
+        mnav.style.setProperty('--my', cy + 'px');
+        mnav.style.setProperty('--mr', Math.ceil(Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy))) + 'px');
+      }
+      mnav.classList.toggle('is-open', open);
+      mnav.inert = !open;
+      others().forEach(function (el) { el.inert = open; });
+      menuBtn.setAttribute('aria-expanded', String(open));
+      document.documentElement.classList.toggle('is-menu-open', open);
+      if (lenis) { if (open) lenis.stop(); else lenis.start(); }
+      (open ? mClose : menuBtn).focus({ preventScroll: true });
+    };
+    menuBtn.addEventListener('click', function () { setMenu(true); });
+    mClose.addEventListener('click', function () { setMenu(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+    // Auf breiten Fenstern gibt es das Menü nicht – beim Vergrößern schließen
+    window.matchMedia('(min-width: 768px)').addEventListener('change', function (e) { if (e.matches) setMenu(false); });
+  }
+
   /* ── Übersicht: Themenfilter + Suche ── */
   var grid = document.getElementById('teasers');
   if (grid) {

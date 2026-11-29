@@ -222,7 +222,7 @@
   font-family: var(--serif);
   font-weight: 400;
   font-size: 40px;
-  line-height: 1;
+  line-height: 1.1; /* Figma: heading/m */
   letter-spacing: -0.8px;
 }
 .hcard__text { font-size: 16px; line-height: 1.5; }
@@ -311,7 +311,7 @@
   font-family: var(--serif);
   font-weight: 400;
   font-size: 28px;
-  line-height: 1.2;
+  line-height: 1.1; /* Figma: heading/xs */
   letter-spacing: -0.28px;
 }
 .hvalue__text { font-size: 16px; line-height: 1.5; color: var(--primary-subtle); }
@@ -343,29 +343,57 @@
   .htrust__img { aspect-ratio: 4 / 3; }
 }
 
-/* ───────── Mobile ───────── */
+/* ───────── Mobile ─────────
+   Figma: Frame „Homepage Mobile“ 11137:9108 (402px) */
 
 @media (max-width: 767px) {
   .home { --space-big: 96px; }
-  .htext { font-size: 18px; letter-spacing: 0; }
+  /* Figma: heading/s (32/1.1/-2 %) für die Abschnittstitel, heading/xs (28/1.1/-1 %) für
+     Intro, Statement, Newsletter sowie Karten- und Werte-Titel */
+  .home .h2 { font-size: 32px; letter-spacing: -0.64px; }
+  .home .hintro__text, .home .hstatement__text, .home .hnews__in .h2 { font-size: 28px; letter-spacing: -0.28px; }
+  .htext { font-size: 16px; letter-spacing: 0; } /* reading/s-regular */
+  /* Figma: button, size=small (48px hoch, caps/s) */
+  .home .btn { height: 48px; font-size: 12px; letter-spacing: 1.2px; }
+
   /* Hochformat: 4:3 wäre hier nur ein schmaler Streifen – das Titelbild füllt das Fenster.
-     Der Claim steht oben im Himmel, damit er nicht über der Person liegt. */
+     Der Claim steht mittig oben im Himmel (Figma: 150px von oben), damit er nicht über der Person liegt. */
   .hhero { height: 100svh; align-items: flex-start; }
   .hhero__img { object-position: 27% 50%; } /* Person bleibt im Hochformat mittig */
-  .hhero__in { padding-block: calc(var(--header-h) + 24px) 24px; }
-  .hhero__claim { width: 100%; font-size: 14px; letter-spacing: 1.4px; }
+  .hhero__in { padding-block: 145px 24px; } /* 150px abzüglich 5px Zeilenhöhen-Überhang */
+  .hhero__claim { width: 100%; font-size: 14px; line-height: 24px; letter-spacing: 1.4px; text-align: center; } /* caps/m, 10px zwischen den Zeilen */
   .hintro { padding-top: 24px; }
-  .hmag__in, .hway, .htrust__in, .hnews__in { gap: 32px; }
+
+  .hmag__in { gap: 32px; padding-block: 48px; }
   .hscroll { gap: 24px; }
   .hscroll__track { scroll-snap-type: x proximity; scroll-padding-inline: var(--gutter); }
   .hteaser { width: 280px; }
-  .hcards { margin: 32px 0 0; }
-  .hcard { gap: 48px; padding: 24px 16px; }
-  .hcard__title { font-size: 32px; letter-spacing: -0.64px; }
+
+  .hway { gap: 32px; padding-block: 48px 0; } /* Figma 11137:9156 */
+  .hcards { margin: 0; }
+  .hcard { gap: 192px; padding: 24px 16px; }
+  .hcard__title { font-size: 28px; letter-spacing: -0.28px; }
+  .hcard__text { font-size: 14px; } /* reading/xs-regular */
+
   .hstatement__text { margin-block: 0; }
-  .hteam { padding-inline: 0; }
-  .hteam__card { border-radius: 0; padding-inline: var(--gutter); }
+
+  /* Fläche mit 16px Rand, ohne Radius, ohne Abstand nach oben und unten */
+  .hteam { padding-block: 0; }
+  .hteam__card { border-radius: 0; padding: 48px 16px; }
+  .hteam__in { gap: 24px; }
+  .hteam__name { font-size: 14px; } /* interface/xs-bold, Rolle xs-regular */
+  .hteam__name span { font-weight: 400; }
+
+  .htrust__in { gap: 24px; padding-block: 48px; }
+  .htrust__text { font-size: 18px; } /* Figma 11137:9199: hier 18px ohne Style */
   .htrust__cols { gap: 32px; }
-  .hvalue { grid-template-columns: minmax(0, 1fr); gap: 8px; padding-block: 24px; }
-  .hvalue__title { font-size: 24px; }
+  .htrust__img { aspect-ratio: 370 / 493; }
+  .htrust__img img { object-position: 28% 50%; }
+  .hvalues { padding-inline: 16px; }
+  .hvalue { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-block: 24px; }
+  .hvalue__text { font-size: 14px; }
+
+  .hnews__in { gap: 24px; padding-block: 48px; }
+  .hnews__field .field__label { font-size: 12px; letter-spacing: 1.2px; } /* caps/s */
+  .hnews__field .field__control { height: 48px; }
 }

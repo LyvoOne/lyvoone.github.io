@@ -26,6 +26,7 @@
   --primary-5: rgba(31, 4, 96, 0.05);
   --inv: #fcfcfd;
   --inv-subtle: rgba(252, 252, 253, 0.7);
+  --inv-muted: rgba(252, 252, 253, 0.5);
   --inv-20: rgba(252, 252, 253, 0.2);
   --inv-10: rgba(252, 252, 253, 0.1);
   --dark: #1f141e;
@@ -62,6 +63,7 @@
     --primary-5: color(display-p3 0.1216 0.0157 0.3765 / 0.05);
     --inv: color(display-p3 0.9882 0.9882 0.9922);
     --inv-subtle: color(display-p3 0.9882 0.9882 0.9922 / 0.7);
+    --inv-muted: color(display-p3 0.9882 0.9882 0.9922 / 0.5);
     --inv-20: color(display-p3 0.9882 0.9882 0.9922 / 0.2);
     --inv-10: color(display-p3 0.9882 0.9882 0.9922 / 0.1);
     --dark: color(display-p3 0.1216 0.0784 0.1176);
@@ -210,6 +212,61 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 .iconbtn:hover { background: var(--primary-5); }
 .iconbtn--inv:hover { background: var(--inv-10); }
 .header .iconbtn:hover { background: var(--h-hover); }
+
+/* ───────── Mobile-Navigation ─────────
+   Figma 11137:10427: vollflächig in Highlight, oben der Schließen-Button an der Stelle des
+   Menü-Buttons, Einträge in heading/m, unten die rechtlichen Links.
+   Öffnen: Die Fläche wächst als Kreis aus dem Menü-Button (--mx/--my/--mr setzt magazin.js),
+   Einträge und Links rücken gestaffelt von unten nach. Schließen läuft schneller zurück. */
+.mnav {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--highlight);
+  color: var(--inv);
+  clip-path: circle(0px at var(--mx, 36px) var(--my, 36px));
+  visibility: hidden;
+  transition: clip-path 420ms cubic-bezier(0.55, 0, 0.55, 0.2), visibility 0s linear 420ms;
+}
+.mnav.is-open {
+  clip-path: circle(var(--mr, 150vmax) at var(--mx, 36px) var(--my, 36px));
+  visibility: visible;
+  transition: clip-path 760ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
+}
+.mnav__bar { flex: none; display: flex; align-items: center; padding: 16px; }
+.mnav__close svg { display: block; transform: rotate(-90deg); transition: transform 420ms ease; }
+.mnav.is-open .mnav__close svg { transform: none; transition: transform 760ms cubic-bezier(0.22, 1, 0.36, 1) 120ms; }
+.mnav__links { flex: 1 0 auto; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 16px; }
+.mnav__link {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 40px;
+  line-height: 1.1;
+  letter-spacing: -0.8px;
+  color: var(--inv-muted);
+}
+.mnav__link:hover, .mnav__link[aria-current="page"] { color: var(--inv); }
+.mnav__legal { flex: none; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 16px; }
+.mnav__legal .linkbtn[aria-current="page"] { color: var(--inv); }
+/* Gestaffeltes Einrücken: --i zählt die Einträge durch */
+.mnav__link, .mnav__legal {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition: opacity 200ms ease, transform 0s linear 420ms, color var(--ease);
+}
+.mnav.is-open .mnav__link, .mnav.is-open .mnav__legal {
+  opacity: 1;
+  transform: none;
+  transition: opacity 600ms ease calc(180ms + var(--i, 0) * 80ms), transform 800ms cubic-bezier(0.22, 1, 0.36, 1) calc(180ms + var(--i, 0) * 80ms), color var(--ease);
+}
+html.is-menu-open { overflow: hidden; }
+@media (min-width: 768px) { .mnav { display: none; } }
 
 /* ───────── Übersicht ───────── */
 
@@ -711,6 +768,9 @@ textarea.field__control { height: 136px; padding-block: 7px; resize: vertical; }
 
   .footer__in { flex-direction: column; align-items: flex-start; padding-block: 32px; }
   .footer__links { flex-wrap: wrap; gap: 8px 24px; }
+  /* Heller Footer (Figma: footer, breakpoint=mobile, inverted=yes): mittig, 24px oben und unten */
+  footer:not(.footer) .footer__in { align-items: center; padding-block: 24px; }
+  footer:not(.footer) .footer__links { justify-content: center; }
 
   .ahead__in { grid-template-columns: minmax(0, 1fr); padding-block: 24px; }
   .ahead__share { display: none; }
