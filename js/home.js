@@ -7,6 +7,21 @@
   var lenis = window.lyvoLenis || null;
   var clamp01 = function (v) { return Math.min(1, Math.max(0, v)); };
 
+  // Touch-Geräte: Beim Scrollen fährt die Browserleiste ein und aus, das Fenster ändert dabei
+  // ständig seine Höhe. Das Titelbild merkt sich deshalb die Höhe vom Laden (--hero-h) und
+  // passt sie nur an, wenn sich die Breite ändert (Drehen des Geräts).
+  var coarse = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+  if (coarse) {
+    var lockedW = 0;
+    var lockHeight = function () {
+      if (window.innerWidth === lockedW) return;
+      lockedW = window.innerWidth;
+      document.documentElement.style.setProperty('--hero-h', window.innerHeight + 'px');
+    };
+    lockHeight();
+    window.addEventListener('resize', lockHeight);
+  }
+
   // Ruft fn einmal sofort und danach höchstens einmal pro Bild auf, wenn gescrollt oder die
   // Fenstergröße geändert wird. Alle Scroll-Effekte dieser Seite hängen daran.
   var onScrollFrame = function (fn) {
@@ -37,7 +52,9 @@
       var h = hero.offsetHeight || 1;
       hero.style.setProperty('--hero-text-fade', clamp01(y / (h * 0.25)).toFixed(3));
       // Parallax: Das Bild scrollt mit halber Geschwindigkeit hinaus, der Inhalt holt es ein.
-      hero.style.setProperty('--hero-shift', (-Math.min(y, h) * 0.5).toFixed(1) + 'px');
+      // Auf Touch-Geräten bleibt das Bild stehen: Dort scrollt der Browser selbst und das
+      // nachgeführte Verschieben käme ein Bild zu spät an – das ruckelt.
+      if (!coarse) hero.style.setProperty('--hero-shift', (-Math.min(y, h) * 0.5).toFixed(1) + 'px');
       hero.style.setProperty('--hero-fade', clamp01(y / (h * 0.575)).toFixed(3));
     }
   });

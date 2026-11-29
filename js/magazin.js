@@ -41,8 +41,8 @@
       '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18"/><path d="M6 6L18 18"/></svg></button></div>' +
       '<nav class="mnav__links" aria-label="Hauptnavigation">' + items + '</nav>' +
       '<nav class="mnav__legal" aria-label="Rechtliches" style="--i:' + (items ? header.querySelectorAll('.header__nav .header-item').length : 0) + '">' +
-      '<a class="linkbtn caps caps--s" href="#">Datenschutzerklärung</a>' +
-      '<a class="linkbtn caps caps--s" href="impressum.html"' + (/impressum\.html$/.test(location.pathname) ? ' aria-current="page"' : '') + '>Impressum</a></nav>';
+      '<a class="linkbtn caps caps--m" href="#">Datenschutzerklärung</a>' +
+      '<a class="linkbtn caps caps--m" href="impressum.html"' + (/impressum\.html$/.test(location.pathname) ? ' aria-current="page"' : '') + '>Impressum</a></nav>';
     document.body.appendChild(mnav);
     menuBtn.setAttribute('aria-controls', 'mnav');
     menuBtn.setAttribute('aria-expanded', 'false');

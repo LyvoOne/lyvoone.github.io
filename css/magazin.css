@@ -118,7 +118,9 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
   font-stretch: 110%; /* Figma: caps-Stile mit wdth 110 */
 }
 
-.caps--s { font-size: 12px; letter-spacing: 1.2px; }
+/* Figma: caps/l = .caps (14px), caps/m (12px), caps/s (10px) */
+.caps--m { font-size: 12px; letter-spacing: 1.2px; }
+.caps--s { font-size: 10px; letter-spacing: 1px; }
 
 /* Figma: heading/xxl (Erode 64/1/0) und heading/xl (Erode 48/1.1/-2 %) */
 .h1 {
@@ -600,7 +602,7 @@ html.is-menu-open { overflow: hidden; }
   overflow-y: auto;
   pointer-events: auto;
 }
-/* Figma 8957:750: Titel als caps/s ohne Linie, Einträge 16px */
+/* Figma 8957:750: Titel als caps/m ohne Linie, Einträge 16px */
 .toc__title { padding-block: 8px; }
 .toc__list { list-style: none; padding: 0; }
 .toc__link {
