@@ -1,0 +1,379 @@
+/* Lyvo One – Homepage (Figma: Lyvo-One-Website, Frame „Homepage“ 10974:2367).
+   Baut auf den Tokens und Basisklassen aus magazin.css auf. */
+
+.home { --space-big: 192px; }
+
+/* ───────── Typo ─────────
+   Große Überschriften nutzen .h2 aus magazin.css (Figma: heading/xl). */
+
+.htext {
+  font-size: 20px;
+  line-height: 1.5;
+  letter-spacing: 0.2px;
+  color: var(--primary-subtle);
+}
+
+/* Figma: button, type=secondary, icon-only (Pfeile der Teaser-Reihe) */
+.iconbtn--secondary { background: var(--primary-5); color: var(--primary); transition: background-color var(--ease), color var(--ease); }
+.iconbtn--secondary:hover { background: var(--primary-10); }
+.iconbtn--secondary:disabled { background: var(--primary-5); color: var(--primary-muted); cursor: default; }
+
+
+/* ───────── Header über dem Titelbild ─────────
+   Oben transparent mit dunkler Schrift (Figma: inverted=no, transparent=yes). Sobald
+   gescrollt wird, fadet er in die helle Variante (inverted=no, transparent=no). */
+.header--overlay {
+  --h-fg: var(--primary);
+  --h-fg-subtle: var(--primary-subtle);
+  --h-hover: var(--primary-5);
+  position: fixed;
+  left: 0;
+  right: 0;
+  padding-bottom: 0;
+  background: transparent;
+  box-shadow: inset 0 -1px 0 transparent; /* transparent über dem Titelbild: keine Linie */
+}
+
+/* ───────── Hero ───────── */
+
+.hhero {
+  /* Parallax: steht oben und wandert per --hero-shift (home.js) mit halber Scrollgeschwindigkeit
+     hinaus; der folgende Inhalt scrollt darüber */
+  position: sticky;
+  top: 0;
+  z-index: 0;
+  transform: translate3d(0, var(--hero-shift, 0px), 0);
+  display: flex;
+  align-items: center;
+  /* So hoch wie das Fenster, aber nie höher als 4:3 (Breite : Höhe) */
+  height: min(100svh, 75vw);
+  overflow: hidden;
+  background: var(--inv);
+  color: var(--primary);
+}
+.hhero__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+/* Heller Verlauf oben (Figma), damit die Navigation auf dem Himmel ruhig steht */
+.hhero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(189, 199, 210, 0.7), rgba(189, 199, 210, 0) 25%);
+  pointer-events: none;
+}
+/* Beim Scrollen: Bild fadet ins Weiß der Seite, der Claim fadet aus (--hero-fade/-text aus home.js) */
+.hhero__img, .hhero::after { opacity: calc(1 - var(--hero-fade, 0)); }
+.hhero__claim { opacity: calc(1 - var(--hero-text-fade, 0)); }
+/* Claim: vertikal mittig, beginnt in der Seitenmitte (rechte Hälfte) */
+.hhero__in { position: relative; z-index: 1; display: flex; justify-content: flex-end; width: 100%; padding-block: 48px; }
+.hhero__claim {
+  width: 50%;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  font-stretch: 110%;
+}
+
+/* ───────── Intro ───────── */
+
+/* Inhalt liegt über dem stehenden Titelbild und deckt es beim Scrollen ab */
+.home main > section:not(.hhero) { position: relative; z-index: 1; }
+/* Weicher Übergang (Figma 11101:8468): schiebt sich als Verlauf von transparent nach Weiß
+   über das stehende Titelbild, danach folgt der Intro-Text auf Weiß. */
+.hfade { height: calc(58px + var(--space-big)); background: linear-gradient(to bottom, transparent, var(--inv)); } /* 250px bei Desktop */
+/* Weiße Fläche über die volle Fensterbreite, auch jenseits der 1920px-Begrenzung */
+.hintro {
+  padding-top: 48px;
+  padding-bottom: var(--space-big);
+  background: var(--inv);
+  box-shadow: 0 0 0 100vmax var(--inv);
+  clip-path: inset(0 -100vmax);
+}
+.hintro__text { max-width: 1248px; margin-inline: auto; text-align: center; }
+@media (min-width: 1024px) { .hintro { padding-inline: 96px; } } /* Figma: 96px seitlich */
+/* Zeichenweise Einfärbung beim Scrollen (home.js) */
+.reveal__word { display: inline-block; white-space: nowrap; }
+.is-reveal .reveal__char { color: var(--primary-20); transition: color 0.2s linear; }
+.is-reveal .reveal__char.is-on { color: var(--primary); }
+.reveal__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .is-reveal .reveal__char { transition: none; } }
+
+/* ───────── Magazin ───────── */
+
+.hmag { background: var(--primary-5); overflow-x: clip; }
+.hmag__in {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+  padding-block: var(--space-big);
+}
+.hmag__title, .hmag__text { text-align: center; }
+.hmag__text { max-width: 648px; }
+
+/* Teaser-Reihe: scrollt horizontal, Pfeil-Buttons rechts darüber */
+.hscroll { align-self: stretch; display: flex; flex-direction: column; gap: 48px; }
+.hscroll__nav { align-self: flex-end; display: flex; gap: 8px; } /* Figma 11080:6964: 40px-Buttons, 8px Abstand */
+.hscroll__track {
+  display: flex;
+  gap: 24px;
+  margin: 0 calc((var(--gutter) + var(--bleed)) * -1);
+  padding: 0 calc(var(--gutter) + var(--bleed));
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  outline: 0;
+}
+.hscroll__track::-webkit-scrollbar { display: none; }
+
+.hteaser { flex: none; width: 375px; scroll-snap-align: start; }
+.hteaser__link { display: block; border-radius: var(--r-medium); }
+.hteaser__img {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: var(--r-medium);
+  overflow: hidden;
+  background: var(--primary-10);
+}
+.hteaser__img img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1);
+  transition: filter var(--ease);
+}
+/* Einfärbung wie in Figma: Primary als Screen-Ebene über dem Graustufenbild */
+.hteaser__img::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--primary);
+  mix-blend-mode: screen;
+  transition: opacity var(--ease);
+}
+/* Hover/Fokus: Bild wird wieder farbig */
+.hteaser__link:hover .hteaser__img img,
+.hteaser__link:focus-visible .hteaser__img img { filter: grayscale(0); }
+.hteaser__link:hover .hteaser__img::after,
+.hteaser__link:focus-visible .hteaser__img::after { opacity: 0; }
+
+.hteaser__body { display: flex; flex-direction: column; gap: 10px; padding-block: 16px; transition: color var(--ease); }
+/* Hover/Fokus: Titel, Lesezeit und Uhr-Icon in Highlight (Figma: article-teaser, state=hover) */
+.hteaser__link:hover .hteaser__body,
+.hteaser__link:focus-visible .hteaser__body { color: var(--highlight); }
+.hteaser__title { font-weight: 500; font-size: 20px; line-height: 1.3; } /* Figma 11080:6972 */
+.hteaser__meta { display: flex; align-items: center; gap: 4px; font-weight: 400; font-size: 14px; line-height: 1; }
+.hteaser__meta svg { flex: none; }
+
+/* ───────── Dein Weg ───────── */
+
+.hway { display: flex; flex-direction: column; gap: 48px; padding-block: var(--space-big) 48px; }
+.hway__text { max-width: 660px; }
+
+.hcards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  margin: 96px 0 0; /* Figma 10974:2494: 96px oben, zusätzlich zum 48er-Gap */
+  padding: 0;
+  list-style: none;
+  border-radius: var(--r-medium);
+  overflow: hidden;
+}
+.hcard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-big); /* Figma: fester Abstand, Fließtexte beginnen auf gleicher Höhe */
+  min-height: 497px;
+  padding: 24px;
+  background: var(--highlight);
+  color: var(--inv);
+  overflow: hidden;
+}
+.hcard__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: soft-light;
+  opacity: 0.7; /* Figma: 50 % – auf Ulfs Wunsch stärker */
+  pointer-events: none;
+}
+/* Glow, der dem Mauszeiger folgt (Figma 11096:7702: Kreis 447px, Weiß → transparent, 20 %).
+   --mx/--my setzt home.js je Kachel, so läuft der Glow nahtlos über die Kachelgrenzen. */
+.hcard::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle 223.665px at var(--mx, -999px) var(--my, -999px), rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0)); /* Figma: 20 % – auf Ulfs Wunsch 10 % */
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+}
+.hcards.is-glow .hcard::after { opacity: 1; }
+.hcard__head, .hcard__text { position: relative; z-index: 1; }
+.hcard__head { display: flex; flex-direction: column; gap: 16px; }
+.hcard__title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 40px;
+  line-height: 1;
+  letter-spacing: -0.8px;
+}
+.hcard__text { font-size: 16px; line-height: 1.5; }
+
+/* Statement als eigener Abschnitt (Figma 11118:8586): großer Abstand oben und unten,
+   der Text zusätzlich mit 96px Luft und höchstens 1248px breit. */
+.hstatement { padding-block: var(--space-big); }
+.hstatement__text { max-width: 1248px; margin: 96px auto; text-align: center; }
+
+/* ───────── Team ───────── */
+
+.hteam { padding-block: 48px; } /* Figma 11098:8284 */
+
+.hteam__card {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-big) 24px;
+  border-radius: var(--r-medium);
+  position: relative;
+  overflow: hidden;
+  color: var(--primary);
+  text-align: center;
+}
+/* Hintergrund (Figma 11098:8285: highlight-20 + zwei Verläufe) als eigene Ebene: home.js
+   blendet sie beim Hereinscrollen ein (--team-bg 0…1), voll da, sobald der Text erscheint. */
+.hteam__bg {
+  position: absolute;
+  inset: 0;
+  background: var(--highlight-20);
+  opacity: var(--team-bg, 1);
+  pointer-events: none;
+}
+/* Zwei radiale Verläufe (Figma: oben rechts und unten links, Radius 50 % × 72 %).
+   home.js lässt sie sehr langsam an zufällige Positionen wandern (--gx/--gy = Mittelpunkt 0…1). */
+.hteam__glow {
+  position: absolute;
+  left: -50%;
+  top: -72%;
+  width: 100%;
+  height: 144%;
+  background: radial-gradient(closest-side, var(--highlight-40), var(--highlight-0));
+  transform: translate3d(calc(var(--gx) * 100%), calc(var(--gy) * 69.444%), 0); /* 100 / 144: Höhe ist 144 % der Fläche */
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.hteam__glow--a { --gx: 1; --gy: 0; }
+.hteam__glow--b { --gx: 0; --gy: 1; }
+.hteam__in { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 48px; width: 100%; max-width: 546px; }
+.hteam__head { display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.hteam__eyebrow { color: var(--highlight); }
+.hteam__text { display: flex; flex-direction: column; gap: 16px; color: var(--primary-subtle); }
+.hteam__person { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.hteam__avatar {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #fff;
+}
+/* Figma liefert das Porträt horizontal gestaucht (294×430) und zieht es selbst auf das
+   Quadrat auf – deshalb hier bewusst fill statt cover. */
+.hteam__avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; }
+.hteam__avatar::after { content: ""; position: absolute; inset: 0; background: var(--primary); mix-blend-mode: screen; }
+.hteam__name { display: flex; flex-direction: column; gap: 8px; font-weight: 500; font-size: 16px; line-height: 1; }
+.hteam__name span { color: var(--primary-subtle); }
+
+/* ───────── Vertrauen ───────── */
+
+.htrust__in { display: flex; flex-direction: column; gap: 48px; padding-block: var(--space-big); } /* Figma 11098:8144: ohne Fläche, oben und unten großer Abstand */
+.htrust__text { max-width: 660px; }
+.htrust__cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; }
+.htrust__img { position: relative; border-radius: var(--r-medium); overflow: hidden; }
+.htrust__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 36% 50%; }
+.hvalues { margin: 0; padding: 0; list-style: none; }
+.hvalue {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr); /* Figma: Titel fest 240px, Abstand 96px */
+  gap: clamp(24px, 6.667vw, 96px);
+  padding-block: 32px;
+  border-bottom: 1px solid var(--primary-10);
+}
+.hvalue:first-child { padding-top: 0; }
+.hvalue:last-child { padding-bottom: 0; border-bottom: 0; }
+.hvalue__title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: -0.28px;
+}
+.hvalue__text { font-size: 16px; line-height: 1.5; color: var(--primary-subtle); }
+
+/* ───────── Newsletter ───────── */
+
+.hnews__in {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+  padding-block: var(--space-big);
+  text-align: center;
+}
+.hnews__text, .hnews__sent { max-width: 648px; }
+.hnews__form { display: flex; flex-direction: column; align-items: center; gap: 24px; width: 100%; max-width: 516px; }
+.hnews__form[hidden] { display: none; }
+.hnews__field { width: 100%; }
+.hnews__field .field__label { justify-content: center; }
+.hnews__sent { outline: 0; }
+
+/* ───────── Tablet ───────── */
+
+@media (max-width: 1023px) {
+  .home { --space-big: 128px; }
+  .hcards { grid-template-columns: minmax(0, 1fr); }
+  .hcard { min-height: 0; gap: 96px; }
+  .htrust__cols { grid-template-columns: minmax(0, 1fr); }
+  .htrust__img { aspect-ratio: 4 / 3; }
+}
+
+/* ───────── Mobile ───────── */
+
+@media (max-width: 767px) {
+  .home { --space-big: 96px; }
+  .htext { font-size: 18px; letter-spacing: 0; }
+  /* Hochformat: 4:3 wäre hier nur ein schmaler Streifen – das Titelbild füllt das Fenster.
+     Der Claim steht oben im Himmel, damit er nicht über der Person liegt. */
+  .hhero { height: 100svh; align-items: flex-start; }
+  .hhero__img { object-position: 27% 50%; } /* Person bleibt im Hochformat mittig */
+  .hhero__in { padding-block: calc(var(--header-h) + 24px) 24px; }
+  .hhero__claim { width: 100%; font-size: 14px; letter-spacing: 1.4px; }
+  .hintro { padding-top: 24px; }
+  .hmag__in, .hway, .htrust__in, .hnews__in { gap: 32px; }
+  .hscroll { gap: 24px; }
+  .hscroll__track { scroll-snap-type: x proximity; scroll-padding-inline: var(--gutter); }
+  .hteaser { width: 280px; }
+  .hcards { margin: 32px 0 0; }
+  .hcard { gap: 48px; padding: 24px 16px; }
+  .hcard__title { font-size: 32px; letter-spacing: -0.64px; }
+  .hstatement__text { margin-block: 0; }
+  .hteam { padding-inline: 0; }
+  .hteam__card { border-radius: 0; padding-inline: var(--gutter); }
+  .htrust__cols { gap: 32px; }
+  .hvalue { grid-template-columns: minmax(0, 1fr); gap: 8px; padding-block: 24px; }
+  .hvalue__title { font-size: 24px; }
+}

@@ -11,6 +11,7 @@
     lenis = new window.Lenis({ duration: 1.1, easing: easeOut, smoothWheel: true });
     var raf = function (time) { lenis.raf(time); requestAnimationFrame(raf); };
     requestAnimationFrame(raf);
+    window.lyvoLenis = lenis; // für seiten-spezifische Skripte (home.js)
   }
   var header = document.querySelector('.header');
   var headerHeight = function () { return header ? header.offsetHeight : 0; };
