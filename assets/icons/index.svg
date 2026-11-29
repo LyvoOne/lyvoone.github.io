@@ -1,10 +1,3 @@
-<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g id="icons">
-<path id="Vector" d="M12 3.74999H2.25" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round" stroke="#FCFCFD" style="stroke:#FCFCFD;stroke:color(display-p3 0.9882 0.9882 0.9922);stroke-opacity:1;"/>
-<path id="Vector_2" d="M12 9H2.25" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round" stroke="#FCFCFD" style="stroke:#FCFCFD;stroke:color(display-p3 0.9882 0.9882 0.9922);stroke-opacity:1;"/>
-<path id="Vector_3" d="M12 14.25H2.25" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round" stroke="#FCFCFD" style="stroke:#FCFCFD;stroke:color(display-p3 0.9882 0.9882 0.9922);stroke-opacity:1;"/>
-<path id="Vector_4" d="M15.75 3.74999H15.7575" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round" stroke="#FCFCFD" style="stroke:#FCFCFD;stroke:color(display-p3 0.9882 0.9882 0.9922);stroke-opacity:1;"/>
-<path id="Vector_5" d="M15.75 9H15.7575" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round" stroke="#FCFCFD" style="stroke:#FCFCFD;stroke:color(display-p3 0.9882 0.9882 0.9922);stroke-opacity:1;"/>
-<path id="Vector_6" d="M15.75 14.25H15.7575" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round" stroke="#FCFCFD" style="stroke:#FCFCFD;stroke:color(display-p3 0.9882 0.9882 0.9922);stroke-opacity:1;"/>
-</g>
+<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M2 4H16M2 9H16M2 14H16" stroke="#FCFCFD" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round" style="stroke:#FCFCFD;stroke:color(display-p3 0.9882 0.9882 0.9922)"/>
 </svg>

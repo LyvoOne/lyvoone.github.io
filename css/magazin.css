@@ -630,15 +630,12 @@ html.is-menu-open { overflow: hidden; }
   border-radius: var(--r-medium);
   overflow: clip;
   color: var(--inv);
-  background: var(--primary-subtle);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  background: var(--primary); /* Figma 9140:2674: deckend */
   transform: translate(-50%, calc(100% + 32px));
   opacity: 0;
-  transition: transform var(--ease-panel), opacity var(--ease-panel), background-color var(--ease);
+  transition: transform var(--ease-panel), opacity var(--ease-panel);
 }
 .mindex.is-visible { transform: translate(-50%, 0); opacity: 1; }
-.mindex.is-open { background: var(--primary); }
 .mindex__bar {
   display: flex;
   align-items: center;
@@ -649,8 +646,11 @@ html.is-menu-open { overflow: hidden; }
   text-align: left;
   font-weight: 500;
   font-size: 16px;
-  line-height: 1.5;
+  line-height: 1.25; /* reading/s-bold: Leiste 52px hoch */
+  transition: padding var(--ease-panel);
 }
+/* Offen: 10px zwischen Titelzeile und Liste (Figma: open=yes) */
+.mindex.is-open .mindex__bar { padding-bottom: 10px; }
 .mindex__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mindex__bar img { flex: none; }
 .mindex__panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--ease-panel); }
@@ -749,7 +749,7 @@ textarea.field__control { height: 136px; padding-block: 7px; resize: vertical; }
 @media (max-width: 767px) {
   :root { --gutter: 16px; --header-h: 76px; }
 
-  .h1 { font-size: 44px; }
+  .h1 { font-size: 40px; line-height: 1.1; } /* Figma: 40/1.1 (Artikel-Kopf 9124:755, Magazin-Intro 9146:3392) */
   .h2 { font-size: 36px; letter-spacing: -0.72px; }
 
   .header__in { gap: 16px; padding-block: 16px; }
@@ -758,7 +758,8 @@ textarea.field__control { height: 136px; padding-block: 7px; resize: vertical; }
   /* Figma 11137:9114: Menü links, Logo in voller Größe mittig, Konto rechts */
   .header .header__menu { display: inline-flex; }
 
-  .intro { padding-block: 48px; }
+  .intro { padding-block: 24px; } /* Figma 9146:3392 */
+  .lead { font-size: 16px; letter-spacing: 0; } /* reading/s-regular */
   .legal { gap: 32px; padding-block: 48px; }
   .legal__text { gap: 48px; font-size: 18px; letter-spacing: 0; }
 
@@ -774,18 +775,17 @@ textarea.field__control { height: 136px; padding-block: 7px; resize: vertical; }
   footer:not(.footer) .footer__in { align-items: center; padding-block: 24px; }
   footer:not(.footer) .footer__links { justify-content: center; }
 
-  .ahead__in { grid-template-columns: minmax(0, 1fr); padding-block: 24px; }
-  .ahead__share { display: none; }
-  .ahead__back { margin-bottom: 0; }
-  .ahead__meta {
-    grid-column: 1;
-    grid-row: 3;
-    align-items: flex-start;
-    margin-top: 0;
-  }
+  /* Artikel-Kopf (Figma 9124:755): Titel, Datum und Lesezeit, Intro, Autorin – je 24px Abstand.
+     Ohne Zurück-Link und ohne Teilen-Button. */
+  .ahead__in { display: flex; flex-direction: column; gap: 24px; padding-block: 24px; }
+  .ahead__back, .ahead__share { display: none; }
+  .ahead__title { order: 1; }
+  .ahead__meta { order: 2; align-items: flex-start; margin-top: 0; }
+  .ahead__lead { order: 3; }
+  .ahead__author { order: 4; margin-top: 0; }
+  .ahead__time { gap: 8px; }
   .ahead__time .clock--l { display: none; }
   .ahead__time .clock--s { display: block; }
-  .ahead__author { margin-top: 0; }
 
   .block { gap: 24px; }
   .rich, .summary-item { font-size: 16px; letter-spacing: 0; }
