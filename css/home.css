@@ -365,9 +365,13 @@
   .hintro { padding-top: 24px; }
 
   .hmag__in { gap: 32px; padding-block: 48px; }
-  .hscroll { gap: 24px; }
-  .hscroll__track { scroll-snap-type: x proximity; scroll-padding-inline: var(--gutter); }
-  .hteaser { width: 280px; }
+  /* Figma 11137:9133: ohne Pfeil-Buttons (gewischt wird mit dem Finger), Teaser 274px mit
+     16px Abstand, Titel in reading/s-bold (16/1.25) */
+  .hscroll__nav { display: none; }
+  .hscroll__track { gap: 16px; scroll-snap-type: x proximity; scroll-padding-inline: var(--gutter); }
+  .hteaser { width: 274px; }
+  .hteaser__body { padding-block: 16px 0; }
+  .hteaser__title { font-size: 16px; line-height: 1.25; }
 
   .hway { gap: 32px; padding-block: 48px 0; } /* Figma 11137:9156 */
   .hcards { margin: 0; }
@@ -393,7 +397,8 @@
   .hvalue { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-block: 24px; }
   .hvalue__text { font-size: 14px; }
 
-  .hnews__in { gap: 24px; padding-block: 48px; }
+  .hnews__in { gap: 24px; padding-block: 96px 48px; } /* Figma 11137:9218 */
+  .hnews__form { padding-inline: 16px; } /* Figma 11137:9222: Formular 16px eingerückt */
   .hnews__field .field__label { font-size: 12px; letter-spacing: 1.2px; } /* caps/s */
   .hnews__field .field__control { height: 48px; }
 }

@@ -753,8 +753,8 @@ textarea.field__control { height: 136px; padding-block: 7px; resize: vertical; }
   .header__in { gap: 16px; padding-block: 16px; }
   .header__nav { gap: 8px; }
   .header__nav .header-item { display: none; }
-  .header .header__menu, .header .header__logo--mobile { display: inline-flex; }
-  .header__logo--desktop { display: none; }
+  /* Figma 11137:9114: Menü links, Logo in voller Größe mittig, Konto rechts */
+  .header .header__menu { display: inline-flex; }
 
   .intro { padding-block: 48px; }
   .legal { gap: 32px; padding-block: 48px; }
