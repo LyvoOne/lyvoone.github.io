@@ -84,13 +84,13 @@
   };
   Array.prototype.forEach.call(document.querySelectorAll('.hintro__text, .hstatement__text'), setupReveal);
 
-  /* ── Team-Fläche: Die beiden Verläufe wandern sehr langsam an zufällige Positionen.
+  /* ── Team-Fläche: Die beiden Verläufe wandern langsam an zufällige Positionen.
         Start ist die Figma-Position (oben rechts / unten links). ── */
   var glows = document.querySelectorAll('[data-glow] .hteam__glow');
   if (glows.length && !reduced) {
     Array.prototype.forEach.call(glows, function (g, i) {
       var drift = function () {
-        var dur = 9 + Math.random() * 7; // 9–16 s je Strecke
+        var dur = 5 + Math.random() * 4; // 5–9 s je Strecke
         // Jeder Verlauf bleibt grob in seiner Hälfte, damit sie sich nicht dauerhaft überlagern.
         var x = i === 0 ? 0.45 + Math.random() * 0.6 : -0.05 + Math.random() * 0.6;
         var y = -0.1 + Math.random() * 1.2;
