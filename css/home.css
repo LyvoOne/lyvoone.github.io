@@ -59,16 +59,8 @@
   object-fit: cover;
   object-position: 50% 50%;
 }
-/* Heller Verlauf oben (Figma), damit die Navigation auf dem Himmel ruhig steht */
-.hhero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to bottom, rgba(189, 199, 210, 0.7), rgba(189, 199, 210, 0) 25%);
-  pointer-events: none;
-}
 /* Beim Scrollen: Bild fadet ins Weiß der Seite, der Claim fadet aus (--hero-fade/-text aus home.js) */
-.hhero__img, .hhero::after { opacity: calc(1 - var(--hero-fade, 0)); }
+.hhero__img { opacity: calc(1 - var(--hero-fade, 0)); }
 .hhero__claim { opacity: calc(1 - var(--hero-text-fade, 0)); }
 /* Claim: vertikal mittig, beginnt in der Seitenmitte (rechte Hälfte) */
 .hhero__in { position: relative; z-index: 1; display: flex; justify-content: flex-end; width: 100%; padding-block: 48px; }
