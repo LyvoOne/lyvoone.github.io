@@ -780,10 +780,12 @@ textarea.field__control { height: 136px; padding-block: 7px; resize: vertical; }
   .ahead__in { display: flex; flex-direction: column; gap: 24px; padding-block: 24px; }
   .ahead__share { display: none; }
   .ahead__back { order: 0; align-self: flex-start; margin-bottom: 0; }
-  .ahead__title { order: 1; }
-  .ahead__meta { order: 2; align-items: flex-start; margin-top: 0; }
+  .ahead__title { order: 1; font-size: 48px; letter-spacing: -0.96px; } /* heading/xl */
+  .ahead__meta { order: 2; flex-direction: row; align-items: flex-start; justify-content: space-between; gap: 4px; margin-top: 0; font-size: 14px; }
   .ahead__lead { order: 3; }
-  .ahead__author { order: 4; margin-top: 0; }
+  .ahead__author { order: 4; gap: 8px; margin-top: 0; }
+  .ahead .avatar { width: 40px; height: 40px; }
+  .ahead__who { gap: 4px; font-size: 14px; }
   .ahead__time { gap: 8px; }
   .ahead__time .clock--l { display: none; }
   .ahead__time .clock--s { display: block; }

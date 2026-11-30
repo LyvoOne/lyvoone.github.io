@@ -387,7 +387,7 @@
 
   .hway { gap: 32px; padding-block: 48px 0; } /* Figma 11137:9156 */
   .hcards { margin: 0; }
-  .hcard { gap: 192px; padding: 24px 16px; }
+  .hcard { gap: 48px; padding: 24px 16px; }
   .hcard__title { font-size: 28px; letter-spacing: -0.28px; }
   .hcard__text { font-size: 14px; } /* reading/xs-regular */
   .hcard__head .caps, .hteam__eyebrow { font-size: 10px; letter-spacing: 1px; } /* Figma: caps/s */
