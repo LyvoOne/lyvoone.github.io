@@ -56,8 +56,6 @@ body {
 .card__text { margin: 32px 0 0; }
 .card__text + .card__text { margin-top: 16px; }
 
-.card__text--strong { font-weight: 500; }
-
 .card a {
   color: inherit;
   text-decoration: underline;

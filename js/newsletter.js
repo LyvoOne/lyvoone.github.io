@@ -8,6 +8,7 @@
   var input = form.querySelector("input[type=email]");
   var error = form.querySelector(".newsletter__error");
   var success = document.querySelector(".newsletter__success");
+  var note = document.querySelector(".newsletter__note");
   var invalidMessage = error.textContent;
 
   // type="email" akzeptiert auch "name@domain" – wir verlangen eine Top-Level-Domain.
@@ -26,9 +27,12 @@
 
   function showSuccess(email) {
     success.textContent =
-      "Wir haben dir gerade eine E-Mail an " + email + " geschickt. Bitte bestätige darin deine Anmeldung. " +
-      "Falls nichts angekommen ist, schau bitte auch in deinem Spam-Ordner nach.";
+      "Fast geschafft! Wir haben dir gerade eine E-Mail an " + email + " geschickt. " +
+      "Bitte bestätige darin deine Anmeldung. In wenigen Minuten findest du unsere E-Mail in deinem Postfach. " +
+      "Manchmal versteckt sie sich auch im Spam-Ordner.";
     form.hidden = true;
+    // Im Erfolgszustand entfällt der Hinweis zur Abmeldung (Figma).
+    if (note) note.hidden = true;
     success.hidden = false;
   }
 
