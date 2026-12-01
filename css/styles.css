@@ -8,21 +8,23 @@
    ========================================================================== */
 :root {
   /* color */
-  --color-dark: #1f141e;
-  --color-dark-subtle: rgb(31 20 30 / 0.7);
-  --color-dark-muted: rgb(31 20 30 / 0.4);
-  --color-dark-20: rgb(31 20 30 / 0.2);
-  --color-dark-10: rgb(31 20 30 / 0.1);
-  --color-dark-5: rgb(31 20 30 / 0.05);
-  --color-dark-0: rgb(31 20 30 / 0);
-  --color-light: #ffffff;
-  --color-light-subtle: rgb(255 255 255 / 0.6);
-  --color-light-muted: rgb(255 255 255 / 0.4);
-  --color-light-20: rgb(255 255 255 / 0.2);
-  --color-light-10: rgb(255 255 255 / 0.15);
-  --color-light-5: rgb(255 255 255 / 0.05);
-  --color-light-0: rgb(255 255 255 / 0);
+  --color-dark: #160d25;
+  --color-dark-subtle: rgb(22 13 37 / 0.7);
+  --color-dark-muted: rgb(22 13 37 / 0.4);
+  --color-dark-20: rgb(31 4 96 / 0.2);
+  --color-dark-10: rgb(31 4 96 / 0.1);
+  --color-dark-5: rgb(31 4 96 / 0.05);
+  --color-dark-1: rgb(31 4 96 / 0.01);
+  --color-dark-0: rgb(31 4 96 / 0);
+  --color-light: #f2f2f2;
+  --color-light-subtle: rgb(242 242 242 / 0.6);
+  --color-light-muted: rgb(242 242 242 / 0.4);
+  --color-light-20: rgb(242 242 242 / 0.2);
+  --color-light-10: rgb(242 242 242 / 0.15);
+  --color-light-5: rgb(242 242 242 / 0.05);
+  --color-light-0: rgb(242 242 242 / 0);
   --color-error: #b14945;
+  --color-highlight: #c16276;
 
   /* spacing */
   --spacing-xx-small: 2px;
@@ -45,7 +47,7 @@
 
   /* typography */
   --font-family: "Zalando Sans", system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
-  --font-size-text: 20px;
+  --font-size-text: 18px;
   --font-size-form: 16px;
   --font-size-meta: 14px;
   --font-size-cta: 12px;
@@ -67,9 +69,9 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  /* Seitenhintergrund: color/dark-10 über color/light */
+  /* Seitenhintergrund: color/dark-1 über color/light */
   background-color: var(--color-light);
-  background-image: linear-gradient(var(--color-dark-10), var(--color-dark-10));
+  background-image: linear-gradient(var(--color-dark-1), var(--color-dark-1));
 }
 
 body,
@@ -219,13 +221,9 @@ body {
   transition: background-color var(--transition);
 }
 
+/* state=hover: color/highlight */
 .button:hover {
-  background-color: var(--color-dark-subtle);
-}
-
-.button:disabled {
-  cursor: progress;
-  background-color: var(--color-dark-subtle);
+  background-color: var(--color-highlight);
 }
 
 /* Eingabefeld (Textstil "form-text") */
@@ -282,10 +280,6 @@ body {
   display: block;
 }
 
-[hidden] {
-  display: none !important;
-}
-
 /* Seitenlayout – Mobile
    ========================================================================== */
 .page {
@@ -325,6 +319,8 @@ body {
   border-radius: var(--radius-small);
   object-fit: cover;
   object-position: 100% 100%;
+  /* Figma: Bild mit 95 % Deckkraft. Die Tönung (#160d25 mit 80 %, screen) steckt im JPEG. */
+  opacity: 0.95;
 }
 
 .intro {
