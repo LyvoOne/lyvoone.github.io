@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Vom Newsletter abmelden – Lyvo One</title>
+  <link rel="stylesheet" href="../fonts/fonts.css">
+  <link rel="stylesheet" href="css/seite.css">
+</head>
+<body>
+  <main class="card">
+    <a class="card__logo" href="../index.html">
+      <img src="images/logo.svg" alt="Lyvo One – zur Startseite" width="136" height="35">
+    </a>
+    <h1 class="card__title">Vom Newsletter abmelden</h1>
+
+    <!-- TODO CleverReach: Adresse des Abmeldeformulars als action eintragen und
+         den Feldnamen prüfen. Solange sie fehlt, sendet das Formular nichts. -->
+    <form class="form" method="post" action="#">
+      <div class="field">
+        <label class="field__label" for="unsubscribe-email">Deine E-Mail-Adresse</label>
+        <input class="input" id="unsubscribe-email" type="email" name="email" autocomplete="email" required>
+      </div>
+      <button class="button button--small" type="submit">Abmelden</button>
+    </form>
+
+    <p class="card__meta">Lyvo One GmbH<br>c/o Mindspace · Herzogspitalstraße 24 · 80331 München · <a href="mailto:hello@lyvo.one">hello@lyvo.one</a></p>
+  </main>
+</body>
+</html>
