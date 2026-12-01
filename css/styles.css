@@ -23,6 +23,7 @@
   --color-light-10: rgb(242 242 242 / 0.15);
   --color-light-5: rgb(242 242 242 / 0.05);
   --color-light-0: rgb(242 242 242 / 0);
+  --color-white: #fcfcfd; /* Website: color/primary-inverted (Newsletter-Statusseiten) */
   --color-error: #b14945;
   --color-highlight: #c16276;
 
@@ -47,6 +48,7 @@
 
   /* typography */
   --font-family: "Zalando Sans", system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-family-serif: "Erode", Georgia, "Times New Roman", serif;
   --font-size-text: 18px;
   --font-size-form: 16px;
   --font-size-meta: 14px;
@@ -215,6 +217,7 @@ body {
   font-stretch: 110%;
   line-height: 1;
   letter-spacing: 0.1em;
+  text-decoration: none;
   text-transform: uppercase;
   white-space: nowrap;
   cursor: pointer;
@@ -469,5 +472,133 @@ body {
     /* Porträt bleibt beim Scrollen des Textes oben rechts stehen */
     position: sticky;
     top: var(--spacing-large);
+  }
+}
+
+/* Newsletter-Statusseiten (Ordner "nl")
+   Figma: Lyvo-One-Website, Frames "Website - Nach Bestätigung"
+   (11367:311 Anmeldung offen, 10721:2193 Anmeldung bestätigt) und
+   "Website Bestätigung Abmeldung" (11373:321 Formular, 10721:2308 abgemeldet).
+   Bewusst ohne JavaScript. Button, Tokens und Reset kommen von oben.
+   ========================================================================== */
+.status-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: var(--spacing-xx-large) var(--spacing-large);
+  /* Seitenhintergrund: 5 % Tönung über color/primary-inverted */
+  background-color: var(--color-white);
+  background-image: linear-gradient(var(--color-dark-5), var(--color-dark-5));
+  font-size: 16px;
+  font-weight: 350; /* Textstil "reading/s-regular" */
+  line-height: 1.5;
+  text-align: center;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-x-large);
+  width: 100%;
+  max-width: 600px;
+  padding: var(--spacing-xx-large);
+  border-radius: var(--radius-small);
+  background-color: var(--color-white);
+}
+
+/* Logo in 80 % Größe; der Abstand oben entspricht dem Figma-Rahmen (35,2 px hoch) */
+.card__logo {
+  padding-top: 3.2px;
+}
+
+.card__logo img {
+  width: 136.8px;
+  height: 32px;
+}
+
+/* Textstil "heading/m" */
+.card__title {
+  font-family: var(--font-family-serif);
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.card__text {
+  align-self: stretch;
+}
+
+.card .button {
+  color: var(--color-white);
+}
+
+/* button – size=small */
+.button--small {
+  height: 48px;
+}
+
+/* Textstil "reading/xs-regular" */
+.card__meta {
+  align-self: stretch;
+  font-size: var(--font-size-meta);
+  color: var(--color-dark-subtle);
+}
+
+.card__meta a {
+  text-decoration: none;
+}
+
+.card__meta a:hover {
+  text-decoration: underline;
+}
+
+/* Formular (Abmeldung) */
+.form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-large);
+  align-self: stretch;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-small);
+  align-self: stretch;
+}
+
+/* Textstil "caps/l" */
+.field__label {
+  font-size: var(--font-size-meta);
+  font-weight: 500;
+  font-stretch: 110%;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.field .input {
+  flex: none;
+  width: 100%;
+  background-color: var(--color-dark-5);
+  font-weight: 350;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* Schmale Bildschirme: weniger Innenabstand, Überschrift in "heading/s" */
+@media (max-width: 599px) {
+  .card {
+    padding: var(--spacing-x-large) var(--spacing-large);
+  }
+
+  .card__title {
+    font-size: 32px;
   }
 }
