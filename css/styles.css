@@ -482,12 +482,12 @@ body {
    Bewusst ohne JavaScript. Button, Tokens und Reset kommen von oben.
    ========================================================================== */
 .status-page {
+  /* Header und Footer der neuen Seiten (css/magazin.css) oben und unten, die Karte dazwischen mittig */
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
+  gap: var(--spacing-xx-large);
   min-height: 100vh;
   min-height: 100svh;
-  padding: var(--spacing-xx-large) var(--spacing-large);
   /* Seitenhintergrund: 5 % Tönung über color/primary-inverted */
   background-color: var(--color-white);
   background-image: linear-gradient(var(--color-dark-5), var(--color-dark-5));
@@ -495,6 +495,11 @@ body {
   font-weight: 350; /* Textstil "reading/s-regular" */
   line-height: 1.5;
   text-align: center;
+}
+
+.status-page > .card {
+  width: calc(100% - 2 * var(--spacing-large));
+  margin: auto;
 }
 
 .card {
@@ -575,6 +580,7 @@ body {
 
 /* Textstil "caps/l" */
 .field__label {
+  display: block; /* nicht flex wie in css/magazin.css, das für Header und Footer mitgeladen wird */
   font-size: var(--font-size-meta);
   font-weight: 500;
   font-stretch: 110%;
