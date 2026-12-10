@@ -452,6 +452,46 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 .toc__link:hover { color: var(--primary); }
 .toc__link[aria-current="true"] { font-weight: 500; color: var(--primary); }
 
+/* ───────── Formularfeld und Button (Newsletter der Startseite) ───────── */
+
+.field { display: flex; flex-direction: column; gap: 8px; }
+.field__label { display: flex; gap: 4px; }
+.field__control {
+  display: block;
+  width: 100%;
+  height: 56px;
+  padding: 8px 16px;
+  border: 1px solid transparent;
+  border-radius: var(--r-small);
+  background: var(--primary-5);
+  font-size: 16px;
+  line-height: 1.5;
+  outline: 0;
+  transition: background-color var(--ease), border-color var(--ease);
+}
+/* Figma 8969:2921: Ruhe primary-5, Hover/Fokus/Fehler primary-10, Fokus zusätzlich 1px Rand primary-10.
+   Fehler ohne JavaScript: erst nach einer Eingabe oder dem Absenden (:user-invalid) */
+.field__control:hover, .field__control:user-invalid { background: var(--primary-10); }
+.field__control:focus { background: var(--primary-10); border-color: var(--primary-10); }
+.field__error { display: none; color: var(--negative); }
+.field:has(.field__control:user-invalid) .field__label,
+.field__control:user-invalid { color: var(--negative); }
+.field:has(.field__control:user-invalid) .field__error { display: block; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  height: 56px;
+  padding-inline: 24px;
+  border-radius: var(--r-small);
+  background: var(--dark);
+  color: var(--inv);
+  transition: background-color var(--ease);
+}
+.btn:hover { background: var(--highlight); }
+
 /* ───────── Tablet: kein Platz für das seitliche Inhaltsverzeichnis ───────── */
 
 /* Ohne seitliche Spalte steht das Inhaltsverzeichnis über dem Artikeltext */
