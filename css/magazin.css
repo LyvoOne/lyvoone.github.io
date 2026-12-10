@@ -450,7 +450,7 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
   font-weight: 350;
   font-size: 16px;
   line-height: 1.5;
-  color: var(--primary-muted);
+  color: var(--primary-subtle); /* primary-muted (50 %) bleibt unter 4,5:1 Kontrast */
   transition: color var(--ease);
 }
 .toc__link:hover { color: var(--primary); }
