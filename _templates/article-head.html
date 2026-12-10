@@ -1,0 +1,36 @@
+<!--
+  The <head> of an article page, with its Open Graph tags: copy it into the new page and replace every UPPERCASE
+  placeholder. This folder isn't published (GitHub Pages' Jekyll skips folders starting with "_").
+
+  The card (og:image):
+  * 1200 × 630 px JPEG, well under 1 MB, in images/, e.g. images/og-SLUG.jpg
+  * absolute URL on https://lyvo.one/, never lyvoone.github.io
+  * changed later: give it a new file name (e.g. og-SLUG-v2.jpg). Facebook, LinkedIn and WhatsApp keep an image for
+    weeks under the same URL; their debug tools refresh a single URL:
+    https://developers.facebook.com/tools/debug/ and https://www.linkedin.com/post-inspector/
+  * alt text: what the card shows, not „Bild von …“
+
+  Pages without their own card use images/social-preview.jpg (1280 × 720) and its alt text, as index.html does.
+-->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TITLE – Lyvo One</title>
+  <meta name="description" content="DESCRIPTION, one or two sentences">
+
+  <link rel="canonical" href="https://lyvo.one/SLUG.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Lyvo One">
+  <meta property="og:url" content="https://lyvo.one/SLUG.html">
+  <meta property="og:title" content="TITLE">
+  <meta property="og:description" content="DESCRIPTION">
+  <meta property="og:image" content="https://lyvo.one/images/og-SLUG.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ALT TEXT OF THE CARD">
+  <meta property="article:published_time" content="YYYY-MM-DD">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
