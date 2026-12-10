@@ -260,6 +260,10 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 .legal__text p + p { margin-top: 16px; }
 .legal__text a { text-decoration: underline; text-underline-position: from-font; overflow-wrap: anywhere; transition: color var(--ease); }
 .legal__text a:hover { color: var(--primary); }
+/* Porträt auf „Wer wir sind“, im Stil der Rechtstexte */
+.legal__portrait { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.legal__portrait img { width: 240px; height: auto; aspect-ratio: 1; border-radius: var(--r-medium); object-fit: cover; }
+.legal__portrait figcaption { font-size: 16px; line-height: 1.3; color: var(--primary-subtle); }
 
 /* ───────── Footer ───────── */
 
