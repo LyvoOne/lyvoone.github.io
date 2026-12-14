@@ -131,7 +131,8 @@
   .hscroll__track .hteaser { width: auto; }
 }
 @media (min-width: 1024px) {
-  .hscroll__track .hteaser { min-height: 558px; } /* Figma: Karten fest 558px hoch */
+  /* Figma 11080:6972: Karten in Inhaltshöhe, Rail mit 48px Innenabstand oben (= 96px unter dem Button) */
+  .hscroll { padding-top: 48px; }
 }
 
 .hteaser { flex: none; width: 375px; }
