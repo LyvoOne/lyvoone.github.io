@@ -111,9 +111,9 @@
 .hmag__title, .hmag__text { text-align: center; }
 .hmag__text { max-width: 648px; }
 
-/* Teaser-Reihe: scrollt horizontal, Pfeil-Buttons rechts darüber */
-.hscroll { align-self: stretch; display: flex; flex-direction: column; gap: 48px; }
-.hscroll__nav { align-self: flex-end; display: flex; gap: 8px; } /* Figma 11080:6964: 40px-Buttons, 8px Abstand */
+/* Teaser: drei Artikel nebeneinander, je ein Drittel der Breite (Figma 11049:5220).
+   Mobil (unten) bleibt es eine wischbare Reihe. */
+.hscroll { align-self: stretch; }
 .hscroll__track {
   display: flex;
   gap: 24px;
@@ -126,6 +126,13 @@
   outline: 0;
 }
 .hscroll__track::-webkit-scrollbar { display: none; }
+@media (min-width: 768px) {
+  .hscroll__track { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; overflow: visible; }
+  .hscroll__track .hteaser { width: auto; }
+}
+@media (min-width: 1024px) {
+  .hscroll__track .hteaser { min-height: 558px; } /* Figma: Karten fest 558px hoch */
+}
 
 .hteaser { flex: none; width: 375px; }
 .hteaser__link { display: block; border-radius: var(--r-medium); }
@@ -304,27 +311,47 @@
 
 /* ───────── Vertrauen ───────── */
 
-.htrust__in { display: flex; flex-direction: column; gap: 48px; padding-block: var(--space-big); } /* Figma 11098:8144: ohne Fläche, oben und unten großer Abstand */
+/* Unsere Werte (Figma 11098:8144): ohne Bild, nummerierte Zeilen – Nummer über dem Titel links,
+   Text rechts, beide unten bündig; je eine halbe Breite mit 96px Abstand. Ohne Linie nach oben (Ulf). */
+.htrust__in { display: flex; flex-direction: column; gap: 48px; padding-block: var(--space-big); }
 .htrust__text { max-width: 660px; }
-.htrust__cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; }
-.htrust__img { position: relative; border-radius: var(--r-medium); overflow: hidden; }
-.htrust__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 36% 50%; }
 .hvalues { margin: 0; padding: 0; list-style: none; }
 .hvalue {
   display: grid;
-  grid-template-columns: 240px minmax(0, 1fr); /* Figma: Titel fest 240px, Abstand 96px */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: clamp(24px, 6.667vw, 96px);
+  align-items: end;
   padding-block: 32px;
   border-bottom: 1px solid var(--primary-10);
 }
 .hvalue:first-child { padding-top: 0; }
 .hvalue:last-child { padding-bottom: 0; border-bottom: 0; }
 .hvalue__title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
   font-family: var(--serif);
   font-weight: 400;
   font-size: 28px;
   line-height: 1.1; /* Figma: heading/xs */
   letter-spacing: -0.28px;
+}
+/* Nummer im Kreis: 40px, Rand 1.5px in highlight, Ziffer 24px */
+.hvalue__num {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1.5px solid var(--highlight);
+  border-radius: 50%;
+  font-family: var(--sans);
+  font-weight: 350;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--highlight);
 }
 .hvalue__text { font-size: 16px; line-height: 1.5; color: var(--primary-subtle); }
 
@@ -338,11 +365,17 @@
   padding-block: var(--space-big);
   text-align: center;
 }
-.hnews__text, .hnews__sent { max-width: 648px; }
+.hnews__text { max-width: 648px; }
+.hnews__text[hidden], .hnews .btn[hidden] { display: none; }
 .hnews__form { display: flex; flex-direction: column; align-items: center; gap: 24px; width: 100%; max-width: 516px; }
 .hnews__form[hidden] { display: none; }
 .hnews__field { width: 100%; }
 .hnews__field .field__label { justify-content: center; }
+/* Fehler (Figma 12796:330): nur die Meldung in negative, linksbündig unter dem Feld; Label und Feld bleiben */
+.hnews__field.is-error .field__label { color: var(--primary); }
+.hnews__field.is-error .field__control { color: var(--primary); }
+.hnews__field.is-error .field__control:not(:hover):not(:focus) { background: var(--primary-5); }
+.hnews__field .field__error { font-size: 16px; line-height: 1.5; text-align: left; }
 .hnews__sent { outline: 0; }
 
 /* ───────── Tablet ───────── */
@@ -351,8 +384,6 @@
   .home { --space-big: 128px; }
   .hcards { grid-template-columns: minmax(0, 1fr); }
   .hcard { min-height: 0; gap: 96px; }
-  .htrust__cols { grid-template-columns: minmax(0, 1fr); }
-  .htrust__img { aspect-ratio: 4 / 3; }
 }
 
 /* ───────── Mobile ─────────
@@ -379,7 +410,6 @@
   .hmag__in { gap: 32px; padding-block: 48px; }
   /* Figma 11137:9133: ohne Pfeil-Buttons (gewischt wird mit dem Finger), Teaser 274px mit
      16px Abstand, Titel in reading/s-bold (16/1.25) */
-  .hscroll__nav { display: none; }
   .hscroll__track { gap: 16px; -webkit-overflow-scrolling: touch; } /* ohne Einrasten: freies Wischen mit Schwung */
   .hteaser { width: 274px; }
   .hteaser__body { padding-block: 16px 0; }
@@ -404,9 +434,6 @@
 
   .htrust__in { gap: 24px; padding-block: 48px; }
   .htrust__text { font-size: 18px; } /* Figma 11137:9199: hier 18px ohne Style */
-  .htrust__cols { gap: 32px; }
-  .htrust__img { aspect-ratio: 370 / 493; }
-  .htrust__img img { object-position: 28% 50%; }
   .hvalue { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-block: 24px; }
   .hvalue__text { font-size: 14px; }
 

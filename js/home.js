@@ -170,36 +170,12 @@
     cards.addEventListener('pointerleave', function () { inside = false; cards.classList.remove('is-glow'); });
   }
 
-  /* ── Teaser-Reihe: horizontal scrollbar (Wischen, Trackpad, Shift+Mausrad) und per
-        Pfeil-Buttons. Vertikales Scrollen läuft ganz normal über die Reihe hinweg. ── */
-  var hs = document.querySelector('[data-hscroll]');
-  if (hs) {
-    var track = hs.querySelector('.hscroll__track');
-    var prev = hs.querySelector('[data-hscroll-prev]');
-    var next = hs.querySelector('[data-hscroll-next]');
-    var maxScroll = function () { return track.scrollWidth - track.clientWidth; };
-    var step = function () {
-      var item = track.querySelector('.hteaser');
-      var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-      return item ? item.offsetWidth + gap : track.clientWidth;
-    };
-    var syncButtons = function () {
-      prev.disabled = track.scrollLeft <= 1;
-      next.disabled = track.scrollLeft >= maxScroll() - 1;
-    };
-    var go = function (dir) {
-      track.scrollBy({ left: dir * step(), behavior: reduced ? 'auto' : 'smooth' });
-    };
-    prev.addEventListener('click', function () { go(-1); });
-    next.addEventListener('click', function () { go(1); });
-    track.addEventListener('scroll', syncButtons, { passive: true });
-    window.addEventListener('resize', syncButtons);
-    window.addEventListener('load', syncButtons);
-    syncButtons();
-
-    // Horizontale Rad-/Trackpad-Geste gehört der Reihe; alles Vertikale bleibt beim
-    // Seiten-Scroll (Soft Scroll), damit man einfach darüber hinwegscrollen kann.
+  /* ── Teaser-Reihe (mobil wischbar): Horizontale Rad-/Trackpad-Geste gehört der Reihe; alles
+        Vertikale bleibt beim Seiten-Scroll (Soft Scroll), damit man einfach darüber hinwegscrollen kann. ── */
+  var track = document.querySelector('[data-hscroll] .hscroll__track');
+  if (track) {
     track.addEventListener('wheel', function (e) {
+      if (track.scrollWidth <= track.clientWidth) return;
       var dx = e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX;
       if (Math.abs(dx) <= Math.abs(e.shiftKey ? 0 : e.deltaY)) return;
       e.preventDefault();
@@ -208,23 +184,43 @@
     }, { passive: false });
   }
 
-  /* ── Newsletter (Prototyp: kein Versand) ── */
+  /* ── Newsletter (Prototyp: kein Versand). Fehler: Meldung unter dem Feld (Figma 12796:330).
+        Erfolg: Formular und Einleitung weichen der Bestätigung mit Zurück-Button (Figma 12796:351);
+        Zurück stellt das leere Formular wieder her. ── */
   var form = document.getElementById('newsletter-form');
   if (form) {
     var field = form.querySelector('.field');
     var input = form.querySelector('input');
-    input.addEventListener('input', function () { field.classList.remove('is-error'); });
+    var intro = document.getElementById('newsletter-text');
+    var sent = document.getElementById('newsletter-sent');
+    var back = document.getElementById('newsletter-back');
+    var setError = function (on) {
+      field.classList.toggle('is-error', on);
+      if (on) { input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', 'nl-error'); }
+      else { input.removeAttribute('aria-invalid'); input.removeAttribute('aria-describedby'); }
+    };
+    input.addEventListener('input', function () { setError(false); });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!input.value.trim() || !input.checkValidity()) {
-        field.classList.add('is-error');
+        setError(true);
         input.focus();
         return;
       }
       form.hidden = true;
-      var sent = document.getElementById('newsletter-sent');
+      intro.hidden = true;
       sent.hidden = false;
+      back.hidden = false;
       sent.focus();
+    });
+    back.addEventListener('click', function () {
+      form.reset();
+      setError(false);
+      sent.hidden = true;
+      back.hidden = true;
+      intro.hidden = false;
+      form.hidden = false;
+      input.focus();
     });
   }
 })();

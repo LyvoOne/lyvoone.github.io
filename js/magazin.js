@@ -41,7 +41,7 @@
       '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18"/><path d="M6 6L18 18"/></svg></button></div>' +
       '<nav class="mnav__links" aria-label="Hauptnavigation">' + items + '</nav>' +
       '<nav class="mnav__legal" aria-label="Rechtliches" style="--i:' + (items ? header.querySelectorAll('.header__nav .header-item').length : 0) + '">' +
-      '<a class="linkbtn caps caps--m" href="#">Datenschutzerklärung</a>' +
+      '<a class="linkbtn caps caps--m" href="datenschutz.html"' + (/datenschutz\.html$/.test(location.pathname) ? ' aria-current="page"' : '') + '>Datenschutzerklärung</a>' +
       '<a class="linkbtn caps caps--m" href="impressum.html"' + (/impressum\.html$/.test(location.pathname) ? ' aria-current="page"' : '') + '>Impressum</a></nav>';
     document.body.appendChild(mnav);
     menuBtn.setAttribute('aria-controls', 'mnav');
@@ -73,35 +73,24 @@
     window.matchMedia('(min-width: 768px)').addEventListener('change', function (e) { if (e.matches) setMenu(false); });
   }
 
-  /* ── Übersicht: Themenfilter + Suche ── */
-  var grid = document.getElementById('teasers');
-  if (grid) {
-    var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
-    var cards = Array.prototype.slice.call(grid.querySelectorAll('.teaser'));
-    var empty = grid.querySelector('.teasers__empty');
-    var search = document.querySelector('.search input');
-    var active = 'alle';
-
-    var applyFilter = function () {
-      var q = search ? search.value.trim().toLowerCase() : '';
-      var shown = 0;
-      cards.forEach(function (card) {
-        var matchCat = active === 'alle' || card.dataset.cat === active;
-        var matchText = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
-        card.hidden = !(matchCat && matchText);
-        if (!card.hidden) shown++;
-      });
-      empty.hidden = shown > 0;
+  /* ── Login (Prototyp): Es gibt noch keine Konten – jede Anmeldung schlägt fehl.
+        Nichts wird gesendet oder gespeichert. ── */
+  var login = document.getElementById('login-form');
+  if (login) {
+    var passField = login.querySelector('#login-pass').closest('.field');
+    var passInput = login.querySelector('#login-pass');
+    var setLoginError = function (on) {
+      passField.classList.toggle('is-error', on);
+      if (on) passInput.setAttribute('aria-describedby', 'login-error');
+      else passInput.removeAttribute('aria-describedby');
     };
-
-    chips.forEach(function (chip) {
-      chip.addEventListener('click', function () {
-        active = chip.dataset.filter;
-        chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c === chip)); });
-        applyFilter();
-      });
+    login.addEventListener('input', function () { setLoginError(false); });
+    login.addEventListener('submit', function (e) {
+      e.preventDefault();
+      passInput.value = '';
+      setLoginError(true);
+      passInput.focus();
     });
-    if (search) search.addEventListener('input', applyFilter);
   }
 
   /* ── Artikel: Inhaltsverzeichnis (Desktop sticky rechts, Mobile sticky unten) ── */
