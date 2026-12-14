@@ -234,7 +234,7 @@
     });
   });
 
-  /* ── Formular „Fehler gefunden?“ ── */
+  /* ── Formular „Fehler gefunden?“ (ohne Server: Hinweis per E-Mail an hello@lyvo.one) ── */
   var form = document.getElementById('mistake-form');
   if (form) {
     var field = form.querySelector('.field--required');
@@ -247,10 +247,10 @@
         text.focus();
         return;
       }
-      form.hidden = true;
-      var sent = document.getElementById('mistake-sent');
-      sent.hidden = false;
-      sent.focus();
+      // Figma 9149:3652: „E-Mail senden“ öffnet das Mailprogramm mit vorbereiteter Nachricht
+      var title = (document.querySelector('h1') || {}).textContent || document.title;
+      var body = text.value.trim() + '\n\n—\nArtikel: ' + title.trim() + '\n' + location.href.split('#')[0];
+      location.href = 'mailto:hello@lyvo.one?subject=' + encodeURIComponent('Fehler im Artikel: ' + title.trim()) + '&body=' + encodeURIComponent(body);
     });
   }
 })();

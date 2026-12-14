@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zalando+Sans:wdth,wght@100..110,350..500&display=swap" rel="stylesheet">
 <link rel="preload" href="fonts/Erode-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/magazin.css?v=20261128-104">
+<link rel="stylesheet" href="css/magazin.css?v=20261128-109">
 </head>
 <body>
 
@@ -302,24 +302,16 @@
 
     <!-- außerhalb von .abody, damit das Inhaltsverzeichnis hier mit herausscrollt -->
     <section class="mistake">
-      <form class="mistake__in" id="mistake-form" novalidate>
+      <form class="mistake__in" id="mistake-form" action="mailto:hello@lyvo.one" novalidate>
         <h2 class="h2">Fehler gefunden?</h2>
         <p class="rich">Niemand ist perfekt – auch uns können Fehler passieren. Wir geben uns größte Mühe, alle Inhalte sorgfältig zu prüfen und auf dem neuesten Stand zu halten. Sollte dir dennoch etwas auffallen, freuen wir uns über deinen Hinweis. Melde uns Fehler, Unstimmigkeiten oder fehlende Informationen einfach hier, damit wir sie schnellstmöglichst korrigieren können</p>
         <div class="field field--required">
-          <label class="field__label caps" for="mistake-text">Was ist falsch? <span aria-hidden="true">*</span></label>
+          <label class="field__label caps" for="mistake-text">Was ist falsch?</label>
           <textarea class="field__control" id="mistake-text" required></textarea>
           <p class="field__error">Bitte beschreibe kurz, was dir aufgefallen ist.</p>
         </div>
-        <div class="field">
-          <label class="field__label caps" for="mistake-mail">E-Mail Adresse</label>
-          <input class="field__control" id="mistake-mail" type="email" autocomplete="email">
-        </div>
-        <button class="btn caps" type="submit">Abschicken</button>
+        <button class="btn caps" type="submit">E-Mail senden</button>
       </form>
-      <div class="mistake__in" id="mistake-sent" tabindex="-1" hidden>
-        <h2 class="h2">Vielen Dank für deine Mithilfe!</h2>
-        <p class="rich">Dein Hinweis wurde erfolgreich versendet. Wir kümmern uns darum!</p>
-      </div>
     </section>
   </article>
 
@@ -344,6 +336,6 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
-<script src="js/magazin.js?v=20261128-104"></script>
+<script src="js/magazin.js?v=20261128-109"></script>
 </body>
 </html>

@@ -528,6 +528,9 @@ main.login { flex: 1; display: flex; align-items: center; justify-content: cente
 .rich { font-size: 20px; line-height: 1.5; letter-spacing: 0.2px; }
 .rich > * + * { margin-top: 16px; }
 .rich ul { padding-left: 30px; list-style: disc; }
+/* Textlinks im Artikel (wie in den Rechtstexten: unterstrichen) */
+.rich a { text-decoration: underline; text-underline-position: from-font; transition: color var(--ease); }
+.rich a:hover { color: var(--highlight); }
 .mark {
   background: var(--highlight-20);
   -webkit-box-decoration-break: clone;

@@ -196,12 +196,10 @@
 .hcards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1px;
+  gap: 24px; /* Figma 10974:2494: einzelne Karten mit 24px Abstand */
   margin: 96px 0 0; /* Figma 10974:2494: 96px oben, zusätzlich zum 48er-Gap */
   padding: 0;
   list-style: none;
-  border-radius: var(--r-medium);
-  overflow: hidden;
 }
 .hcard {
   position: relative;
@@ -210,6 +208,7 @@
   gap: var(--space-big); /* Figma: fester Abstand, Fließtexte beginnen auf gleicher Höhe */
   min-height: 497px;
   padding: 24px;
+  border-radius: var(--r-medium);
   background: var(--highlight);
   color: var(--inv);
   overflow: hidden;
