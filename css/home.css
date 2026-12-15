@@ -1,6 +1,5 @@
-/* Lyvo One – Homepage (Figma: Lyvo-One-Website, Frame „Homepage“ 10974:2367, aus website-preview).
-   Baut auf den Tokens und Basisklassen aus magazin.css auf. Ohne JavaScript: kein Parallax und Ausblenden
-   des Titelbilds, kein Einfärben beim Scrollen, keine wandernden Verläufe, keine Pfeil-Buttons. */
+/* Lyvo One – Homepage (Figma: Lyvo-One-Website, Frame „Homepage“ 10974:2367).
+   Baut auf den Tokens und Basisklassen aus magazin.css auf. */
 
 .home { --space-big: 192px; }
 
@@ -14,15 +13,20 @@
   color: var(--primary-subtle);
 }
 
+/* Figma: button, type=secondary, icon-only (Pfeile der Teaser-Reihe) */
+.iconbtn--secondary { background: var(--primary-5); color: var(--primary); transition: background-color var(--ease), color var(--ease); }
+.iconbtn--secondary:hover { background: var(--primary-10); }
+.iconbtn--secondary:disabled { background: var(--primary-5); color: var(--primary-muted); cursor: default; }
+
 
 /* ───────── Header über dem Titelbild ─────────
-   Transparent mit dunkler Schrift (Figma: inverted=no, transparent=yes). Ohne JavaScript, das ihn beim
-   Scrollen in die helle Variante überblendet, scrollt er mit dem Titelbild hinaus. */
+   Oben transparent mit dunkler Schrift (Figma: inverted=no, transparent=yes). Sobald
+   gescrollt wird, fadet er in die helle Variante (inverted=no, transparent=no). */
 .header--overlay {
   --h-fg: var(--primary);
   --h-fg-subtle: var(--primary-subtle);
   --h-hover: var(--primary-5);
-  position: absolute;
+  position: fixed;
   left: 0;
   right: 0;
   padding-bottom: 0;
@@ -33,10 +37,12 @@
 /* ───────── Hero ───────── */
 
 .hhero {
-  /* Scrollt normal hinaus: Ulfs Parallax (sticky, home.js blendet das Bild beim Scrollen ins Weiß)
-     ließe es ohne JavaScript hinter den folgenden Abschnitten stehen */
-  position: relative;
+  /* Parallax: steht oben und wandert per --hero-shift (home.js) mit halber Scrollgeschwindigkeit
+     hinaus; der folgende Inhalt scrollt darüber */
+  position: sticky;
+  top: 0;
   z-index: 0;
+  transform: translate3d(0, var(--hero-shift, 0px), 0);
   display: flex;
   align-items: center;
   /* So hoch wie das Fenster, aber nie höher als 4:3 (Breite : Höhe) */
@@ -53,6 +59,9 @@
   object-fit: cover;
   object-position: 50% 50%;
 }
+/* Beim Scrollen: Bild fadet ins Weiß der Seite, der Claim fadet aus (--hero-fade/-text aus home.js) */
+.hhero__img { opacity: calc(1 - var(--hero-fade, 0)); }
+.hhero__claim { opacity: calc(1 - var(--hero-text-fade, 0)); }
 /* Claim: vertikal mittig, beginnt in der Seitenmitte (rechte Hälfte) */
 .hhero__in { position: relative; z-index: 1; display: flex; justify-content: flex-end; width: 100%; padding-block: 48px; }
 .hhero__claim {
@@ -82,6 +91,12 @@
 }
 .hintro__text { max-width: 1248px; margin-inline: auto; text-align: center; }
 @media (min-width: 1024px) { .hintro { padding-inline: 96px; } } /* Figma: 96px seitlich */
+/* Zeichenweise Einfärbung beim Scrollen (home.js) */
+.reveal__word { display: inline-block; white-space: nowrap; }
+.is-reveal .reveal__char { color: var(--primary-20); transition: color 0.2s linear; }
+.is-reveal .reveal__char.is-on { color: var(--primary); }
+.reveal__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .is-reveal .reveal__char { transition: none; } }
 
 /* ───────── Magazin ───────── */
 
@@ -96,8 +111,9 @@
 .hmag__title, .hmag__text { text-align: center; }
 .hmag__text { max-width: 648px; }
 
-/* Teaser-Reihe: scrollt horizontal (Wischen, Trackpad, Shift + Mausrad) */
-.hscroll { align-self: stretch; display: flex; flex-direction: column; gap: 48px; }
+/* Teaser: drei Artikel nebeneinander, je ein Drittel der Breite (Figma 11049:5220).
+   Mobil (unten) bleibt es eine wischbare Reihe. */
+.hscroll { align-self: stretch; }
 .hscroll__track {
   display: flex;
   gap: 24px;
@@ -107,8 +123,17 @@
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
+  outline: 0;
 }
 .hscroll__track::-webkit-scrollbar { display: none; }
+@media (min-width: 768px) {
+  .hscroll__track { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; overflow: visible; }
+  .hscroll__track .hteaser { width: auto; }
+}
+@media (min-width: 1024px) {
+  /* Figma 11080:6972: Karten in Inhaltshöhe, Rail mit 48px Innenabstand oben (= 96px unter dem Button) */
+  .hscroll { padding-top: 48px; }
+}
 
 .hteaser { flex: none; width: 375px; }
 .hteaser__link { display: block; border-radius: var(--r-medium); }
@@ -171,12 +196,10 @@
 .hcards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1px;
+  gap: 24px; /* Figma 10974:2494: einzelne Karten mit 24px Abstand */
   margin: 96px 0 0; /* Figma 10974:2494: 96px oben, zusätzlich zum 48er-Gap */
   padding: 0;
   list-style: none;
-  border-radius: var(--r-medium);
-  overflow: hidden;
 }
 .hcard {
   position: relative;
@@ -185,6 +208,7 @@
   gap: var(--space-big); /* Figma: fester Abstand, Fließtexte beginnen auf gleicher Höhe */
   min-height: 497px;
   padding: 24px;
+  border-radius: var(--r-medium);
   background: var(--highlight);
   color: var(--inv);
   overflow: hidden;
@@ -199,6 +223,18 @@
   opacity: 0.7; /* Figma: 50 % – auf Ulfs Wunsch stärker */
   pointer-events: none;
 }
+/* Glow, der dem Mauszeiger folgt (Figma 11096:7702: Kreis 447px, Weiß → transparent, 20 %).
+   --mx/--my setzt home.js je Kachel, so läuft der Glow nahtlos über die Kachelgrenzen. */
+.hcard::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle 223.665px at var(--mx, -999px) var(--my, -999px), rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0)); /* Figma: 20 % – auf Ulfs Wunsch 10 % */
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+}
+.hcards.is-glow .hcard::after { opacity: 1; }
 .hcard__head, .hcard__text { position: relative; z-index: 1; }
 .hcard__head { display: flex; flex-direction: column; gap: 16px; }
 .hcard__title {
@@ -275,27 +311,47 @@
 
 /* ───────── Vertrauen ───────── */
 
-.htrust__in { display: flex; flex-direction: column; gap: 48px; padding-block: var(--space-big); } /* Figma 11098:8144: ohne Fläche, oben und unten großer Abstand */
+/* Unsere Werte (Figma 11098:8144): ohne Bild, nummerierte Zeilen – Nummer über dem Titel links,
+   Text rechts, beide unten bündig; je eine halbe Breite mit 96px Abstand. Ohne Linie nach oben (Ulf). */
+.htrust__in { display: flex; flex-direction: column; gap: 48px; padding-block: var(--space-big); }
 .htrust__text { max-width: 660px; }
-.htrust__cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; }
-.htrust__img { position: relative; border-radius: var(--r-medium); overflow: hidden; }
-.htrust__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 36% 50%; }
 .hvalues { margin: 0; padding: 0; list-style: none; }
 .hvalue {
   display: grid;
-  grid-template-columns: 240px minmax(0, 1fr); /* Figma: Titel fest 240px, Abstand 96px */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: clamp(24px, 6.667vw, 96px);
+  align-items: end;
   padding-block: 32px;
   border-bottom: 1px solid var(--primary-10);
 }
 .hvalue:first-child { padding-top: 0; }
 .hvalue:last-child { padding-bottom: 0; border-bottom: 0; }
 .hvalue__title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
   font-family: var(--serif);
   font-weight: 400;
   font-size: 28px;
   line-height: 1.1; /* Figma: heading/xs */
   letter-spacing: -0.28px;
+}
+/* Nummer im Kreis: 40px, Rand 1.5px in highlight, Ziffer 24px */
+.hvalue__num {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1.5px solid var(--highlight);
+  border-radius: 50%;
+  font-family: var(--sans);
+  font-weight: 350;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--highlight);
 }
 .hvalue__text { font-size: 16px; line-height: 1.5; color: var(--primary-subtle); }
 
@@ -309,14 +365,22 @@
   padding-block: var(--space-big);
   text-align: center;
 }
-.hnews__text, .hnews__note { max-width: 648px; }
-.hnews__form { display: flex; flex-direction: column; align-items: center; gap: 24px; width: 100%; max-width: 516px; }
-.hnews__field { width: 100%; }
-.hnews__field .field__label { justify-content: center; }
+.hnews__text { max-width: 648px; }
+.hnews__text[hidden], .hnews .btn[hidden] { display: none; }
 /* Hinweis zur Abmeldung und Datenschutzerklärung (von main) */
 .hnews__note { font-size: 14px; line-height: 1.4; color: var(--primary-subtle); }
 .hnews__note a { text-decoration: underline; text-underline-position: from-font; }
 .hnews__note a:hover { color: var(--primary); }
+.hnews__form { display: flex; flex-direction: column; align-items: center; gap: 24px; width: 100%; max-width: 516px; }
+.hnews__form[hidden] { display: none; }
+.hnews__field { width: 100%; }
+.hnews__field .field__label { justify-content: center; }
+/* Fehler (Figma 12796:330): nur die Meldung in negative, linksbündig unter dem Feld; Label und Feld bleiben */
+.hnews__field.is-error .field__label { color: var(--primary); }
+.hnews__field.is-error .field__control { color: var(--primary); }
+.hnews__field.is-error .field__control:not(:hover):not(:focus) { background: var(--primary-5); }
+.hnews__field .field__error { font-size: 16px; line-height: 1.5; text-align: left; }
+
 
 /* ───────── Tablet ───────── */
 
@@ -324,8 +388,6 @@
   .home { --space-big: 128px; }
   .hcards { grid-template-columns: minmax(0, 1fr); }
   .hcard { min-height: 0; gap: 96px; }
-  .htrust__cols { grid-template-columns: minmax(0, 1fr); }
-  .htrust__img { aspect-ratio: 4 / 3; }
 }
 
 /* ───────── Mobile ─────────
@@ -352,7 +414,7 @@
   .hmag__in { gap: 32px; padding-block: 48px; }
   /* Figma 11137:9133: ohne Pfeil-Buttons (gewischt wird mit dem Finger), Teaser 274px mit
      16px Abstand, Titel in reading/s-bold (16/1.25) */
-    .hscroll__track { gap: 16px; -webkit-overflow-scrolling: touch; } /* ohne Einrasten: freies Wischen mit Schwung */
+  .hscroll__track { gap: 16px; -webkit-overflow-scrolling: touch; } /* ohne Einrasten: freies Wischen mit Schwung */
   .hteaser { width: 274px; }
   .hteaser__body { padding-block: 16px 0; }
   .hteaser__title { font-size: 16px; line-height: 1.25; }
@@ -376,9 +438,6 @@
 
   .htrust__in { gap: 24px; padding-block: 48px; }
   .htrust__text { font-size: 18px; } /* Figma 11137:9199: hier 18px ohne Style */
-  .htrust__cols { gap: 32px; }
-  .htrust__img { aspect-ratio: 370 / 493; }
-  .htrust__img img { object-position: 28% 50%; }
   .hvalue { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-block: 24px; }
   .hvalue__text { font-size: 14px; }
 
