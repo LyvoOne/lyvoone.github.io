@@ -303,9 +303,7 @@
   overflow: hidden;
   background: #fff;
 }
-/* Figma liefert das Porträt horizontal gestaucht (294×430) und zieht es selbst auf das
-   Quadrat auf – deshalb hier bewusst fill statt cover. */
-.hteam__avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; }
+.hteam__avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } /* Figma 13084:2645 */
 .hteam__avatar::after { content: ""; position: absolute; inset: 0; background: var(--primary); mix-blend-mode: screen; }
 .hteam__name { display: flex; flex-direction: column; gap: 8px; font-weight: 500; font-size: 16px; line-height: 1; }
 .hteam__name span { color: var(--primary-subtle); }
