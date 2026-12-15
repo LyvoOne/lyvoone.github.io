@@ -70,6 +70,8 @@
     };
     menuBtn.addEventListener('click', function () { setMenu(true); });
     mClose.addEventListener('click', function () { setMenu(false); });
+    // Ein Link schließt das Menü – auch Sprungmarken auf derselben Seite (z. B. Datenschutzerklärung im Impressum)
+    mnav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
     // Auf breiten Fenstern gibt es das Menü nicht – beim Vergrößern schließen
     window.matchMedia('(min-width: 768px)').addEventListener('change', function (e) { if (e.matches) setMenu(false); });
@@ -107,23 +109,28 @@
     var DEFAULT_LABEL = 'Inhalt';
     var links = [];
 
+    // Die Links stehen im HTML (funktionieren ohne JavaScript); das Skript ergänzt die Leiste für
+    // Mobile, markiert das aktuelle Kapitel und scrollt weich. Fehlt ein Link, wird er ergänzt.
     chapters.forEach(function (el, i) {
       var title = el.dataset.toc || el.textContent.trim();
       if (!el.id) el.id = 'kapitel-' + (i + 1);
       [[tocList, 'toc__link'], [mList, 'mindex__link']].forEach(function (pair) {
-        var li = document.createElement('li');
-        var a = document.createElement('a');
-        a.className = pair[1];
-        a.href = '#' + el.id;
-        a.textContent = title;
+        var a = pair[0].querySelector('a[href="#' + el.id + '"]');
+        if (!a) {
+          var li = document.createElement('li');
+          a = document.createElement('a');
+          a.className = pair[1];
+          a.href = '#' + el.id;
+          a.textContent = title;
+          li.appendChild(a);
+          pair[0].appendChild(li);
+        }
         a.dataset.index = i;
         a.addEventListener('click', function (e) {
           e.preventDefault();
           history.replaceState(null, '', '#' + el.id);
           softScrollTo(el);
         });
-        li.appendChild(a);
-        pair[0].appendChild(li);
         links.push(a);
       });
     });
@@ -239,6 +246,7 @@
   /* ── Formular „Fehler gefunden?“ (ohne Server: Hinweis per E-Mail an hello@lyvo.one) ── */
   var form = document.getElementById('mistake-form');
   if (form) {
+    form.noValidate = true; // ohne JavaScript prüft der Browser selbst (required)
     var field = form.querySelector('.field--required');
     var text = field.querySelector('textarea');
     text.addEventListener('input', function () { field.classList.remove('is-error'); });

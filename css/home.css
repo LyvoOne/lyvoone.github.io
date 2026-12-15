@@ -26,7 +26,7 @@
   --h-fg: var(--primary);
   --h-fg-subtle: var(--primary-subtle);
   --h-hover: var(--primary-5);
-  position: fixed;
+  position: absolute; /* ohne JavaScript scrollt er mit hinaus, sonst bliebe er transparent über dem Inhalt */
   left: 0;
   right: 0;
   padding-bottom: 0;
@@ -37,12 +37,8 @@
 /* ───────── Hero ───────── */
 
 .hhero {
-  /* Parallax: steht oben und wandert per --hero-shift (home.js) mit halber Scrollgeschwindigkeit
-     hinaus; der folgende Inhalt scrollt darüber */
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 0;
-  transform: translate3d(0, var(--hero-shift, 0px), 0);
   display: flex;
   align-items: center;
   /* So hoch wie das Fenster, aber nie höher als 4:3 (Breite : Höhe) */
@@ -51,6 +47,11 @@
   background: var(--inv);
   color: var(--primary);
 }
+/* Parallax nur mit JavaScript (html.js): Das Bild steht oben und wandert per --hero-shift (home.js)
+   mit halber Scrollgeschwindigkeit hinaus, der folgende Inhalt scrollt darüber. Ohne Skript
+   bliebe es hinter allen Abschnitten stehen – dann scrollt es normal hinaus. */
+.js .header--overlay { position: fixed; }
+.js .hhero { position: sticky; top: 0; transform: translate3d(0, var(--hero-shift, 0px), 0); }
 .hhero__img {
   position: absolute;
   inset: 0;

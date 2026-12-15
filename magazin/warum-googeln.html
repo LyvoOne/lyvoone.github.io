@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>document.documentElement.classList.add('js')</script> <!-- Stile, die die Skripte brauchen, nur mit JavaScript (html.js) -->
   <title>Warum Googeln selten beruhigt – Lyvo One</title>
   <meta name="description" content="Wir suchen online nach mehr Klarheit, googeln oder fragen die KI und sind danach manchmal unsicherer als vorher. Wie können wir Gesundheitsinformationen besser einordnen und erkennen, was wirklich relevant ist?">
 
@@ -10,10 +11,10 @@
   <meta property="og:type" content="article">
   <meta property="og:locale" content="de_DE">
   <meta property="og:site_name" content="Lyvo One">
-  <meta property="og:url" content="https://lyvo-one-website.vercel.app/magazin/warum-googeln.html">
+  <meta property="og:url" content="https://lyvo.one/magazin/warum-googeln.html">
   <meta property="og:title" content="Warum Googeln selten beruhigt">
   <meta property="og:description" content="Wir suchen online nach mehr Klarheit, googeln oder fragen die KI und sind danach manchmal unsicherer als vorher. Wie können wir Gesundheitsinformationen besser einordnen und erkennen, was wirklich relevant ist?">
-  <meta property="og:image" content="https://lyvo-one-website.vercel.app/images/og-lyvo-one-warum-googeln.jpg">
+  <meta property="og:image" content="https://lyvo.one/images/og-lyvo-one-warum-googeln.jpg">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="720">
   <meta property="og:image:alt" content="Lyvo One – länger besser leben">
@@ -82,7 +83,11 @@
       <aside class="toc-rail">
         <nav class="toc" aria-label="Inhalt" data-lenis-prevent>
           <p class="toc__title caps caps--m">Inhalt</p>
-          <ul class="toc__list"></ul>
+          <ul class="toc__list">
+            <li><a class="toc__link" href="#wenn-die-suche-neue-unsicherheit-schafft">Wenn die Suche neue Unsicherheit schafft</a></li>
+            <li><a class="toc__link" href="#10-000-schritte-wie-aus-einer-zahl-eine-regel-wurde">10.000 Schritte: Wie aus einer Zahl eine Regel wurde</a></li>
+            <li><a class="toc__link" href="#was-bei-der-einordnung-hilft">Was bei der Einordnung hilft</a></li>
+          </ul>
         </nav>
       </aside>
 
@@ -105,7 +110,7 @@
       </section>
 
       <section class="block">
-        <h2 class="h2" data-toc>Wenn die Suche neue Unsicherheit schafft</h2>
+        <h2 class="h2" id="wenn-die-suche-neue-unsicherheit-schafft" data-toc>Wenn die Suche neue Unsicherheit schafft</h2>
         <div class="rich">
           <p>Ob Suchmaschine oder KI: Die Suche nach Gesundheitsinformationen kann schnell das Gegenteil von dem bewirken, was du dir davon versprichst. Plötzlich tauchen mögliche Erkrankungen oder Ursachen auf, an die du vorher gar nicht gedacht hast, und statt Klarheit wächst die Sorge.</p>
           <p>Wissenschaftliche Untersuchungen zeigen einen Zusammenhang zwischen der Suche nach Gesundheitsinformationen im Internet und Gesundheitsangst. Eine <a href="https://pubmed.ncbi.nlm.nih.gov/37919837/" target="_blank" rel="noopener">Metaanalyse von 16 Studien</a> mit insgesamt 4.920 Teilnehmenden bestätigt diesen Zusammenhang. Sie erlaubt allerdings keine Aussage darüber, was Ursache und was Folge ist. Die Studien belegen also nicht, dass die Online-Suche grundsätzlich Angst verursacht.</p>
@@ -115,7 +120,7 @@
       </section>
 
       <section class="block">
-        <h2 class="h2" data-toc>10.000 Schritte: Wie aus einer Zahl eine Regel wurde</h2>
+        <h2 class="h2" id="10-000-schritte-wie-aus-einer-zahl-eine-regel-wurde" data-toc>10.000 Schritte: Wie aus einer Zahl eine Regel wurde</h2>
         <div class="rich">
           <p>Die 10.000-Schritte-Regel ist dir wahrscheinlich schon oft begegnet: auf Instagram, TikTok, in Gesundheitsartikeln oder direkt auf der Smartwatch. So oft, dass sie fast wie eine wissenschaftlich festgelegte Grenze zwischen ausreichend und zu wenig Bewegung wirkt.</p>
           <p>Tatsächlich beginnt ihre Geschichte in Japan. Mitte der 1960er-Jahre kam dort ein Schrittzähler mit dem Namen „Manpo-kei“ auf den Markt, sinngemäß übersetzt ein „10.000-Schritte-Messer“. Die Zahl 10.000 wurde vor allem durch den Namen und die Vermarktung des Geräts populär und nicht, weil eine Studie damals genau diese Schrittzahl als gesundheitlich optimal festgelegt hätte.</p>
@@ -126,7 +131,7 @@
       </section>
 
       <section class="block">
-        <h2 class="h2" data-toc>Was bei der Einordnung hilft</h2>
+        <h2 class="h2" id="was-bei-der-einordnung-hilft" data-toc>Was bei der Einordnung hilft</h2>
         <div class="rich">
           <p>Wie lässt sich also besser einschätzen, was bei deiner nächsten Gesundheitssuche auf dem Bildschirm erscheint, ohne daraus gleich ein eigenes Rechercheprojekt zu machen?</p>
           <p>Drei Fragen können dir dabei helfen:</p>
@@ -186,7 +191,7 @@
 
     <!-- außerhalb von .abody, damit das Inhaltsverzeichnis hier mit herausscrollt -->
     <section class="mistake">
-      <form class="mistake__in" id="mistake-form" action="mailto:hello@lyvo.one" novalidate>
+      <form class="mistake__in" id="mistake-form" action="mailto:hello@lyvo.one">
         <h2 class="h2">Fehler gefunden?</h2>
         <p class="rich">Niemand ist perfekt – auch uns können Fehler passieren. Wir geben uns größte Mühe, alle Inhalte sorgfältig zu prüfen und auf dem neuesten Stand zu halten. Sollte dir dennoch etwas auffallen, freuen wir uns über deinen Hinweis. Melde uns Fehler, Unstimmigkeiten oder fehlende Informationen einfach hier, damit wir sie schnellstmöglichst korrigieren können</p>
         <div class="field field--required">

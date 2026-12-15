@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>document.documentElement.classList.add('js')</script> <!-- Stile, die die Skripte brauchen, nur mit JavaScript (html.js) -->
   <title>Lyvo One</title>
   <meta name="description" content="Wir alle wünschen uns mehr Zeit bei guter Gesundheit. Lyvo One hilft dir, Informationen einzuordnen, passende Möglichkeiten zu entdecken und deinen nächsten Schritt zu finden.">
 
@@ -10,10 +11,10 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="de_DE">
   <meta property="og:site_name" content="Lyvo One">
-  <meta property="og:url" content="https://lyvo-one-website.vercel.app/">
+  <meta property="og:url" content="https://lyvo.one/">
   <meta property="og:title" content="Lyvo One">
   <meta property="og:description" content="Wir alle wünschen uns mehr Zeit bei guter Gesundheit. Lyvo One hilft dir, Informationen einzuordnen, passende Möglichkeiten zu entdecken und deinen nächsten Schritt zu finden.">
-  <meta property="og:image" content="https://lyvo-one-website.vercel.app/images/og-lyvo-one.png">
+  <meta property="og:image" content="https://lyvo.one/images/og-lyvo-one.png">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="720">
   <meta property="og:image:alt" content="Lyvo One – länger besser leben">
@@ -191,7 +192,7 @@
       <h2 class="h2">Unser Newsletter</h2>
       <p class="htext hnews__text" id="newsletter-text">Studien, Trends, neue Tests: Wir lesen und ordnen ein. Regelmäßig schicken wir dir, was davon für dich wirklich wichtig ist, und was es für deinen Alltag bedeuten kann.</p>
       <!-- Anmeldung über CleverReach (Double-Opt-in). js/home.js prüft die Adresse vor dem Absenden. -->
-      <form class="hnews__form" id="newsletter-form" method="post" novalidate action="https://flow.cleverreach.com/fl/0855bd9b-304c-4d16-8e0e-c4265d60e62f/confirm">
+      <form class="hnews__form" id="newsletter-form" method="post" action="https://flow.cleverreach.com/fl/0855bd9b-304c-4d16-8e0e-c4265d60e62f/confirm">
         <!-- Honeypot gegen Spam-Bots -->
         <input type="text" name="email_confirm" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none !important">
         <div class="field hnews__field">

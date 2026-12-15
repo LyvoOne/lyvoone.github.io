@@ -188,6 +188,7 @@
         CleverReach gesendet (Double-Opt-in, weiter auf nl/email_confirmation_pending.html). ── */
   var nlForm = document.getElementById('newsletter-form');
   if (nlForm) {
+    nlForm.noValidate = true; // ohne JavaScript prüft der Browser selbst (required, type=email)
     var nlField = nlForm.querySelector('.hnews__field');
     var nlInput = nlForm.querySelector('#nl-email');
     var setError = function (on) {

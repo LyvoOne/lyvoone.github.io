@@ -733,6 +733,7 @@ textarea.field__control { height: 136px; padding-block: 7px; resize: vertical; }
 /* Newsletter-Erfolg (Figma 13084:2724): Satz in heading/xl, Button „Zurück“, mittig */
 .nlsuccess { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 48px; padding: 192px 48px; text-align: center; }
 .nlsuccess__text { max-width: 774px; margin: 0; }
+.nlsuccess__hint { max-width: 516px; margin: -24px 0 0; font-size: 16px; line-height: 1.5; color: var(--primary-subtle); } /* nicht in Figma 13084:2724: Spam-Hinweis, 24px unter dem Text */
 
 /* ───────── Weiterlesen ───────── */
 
@@ -765,9 +766,14 @@ textarea.field__control { height: 136px; padding-block: 7px; resize: vertical; }
 
   .header__in { gap: 16px; padding-block: 16px; }
   .header__nav { gap: 8px; }
-  .header__nav .header-item { display: none; }
-  /* Figma 11137:9114: Menü links, Logo in voller Größe mittig, Konto rechts */
-  .header .header__menu { display: inline-flex; }
+  /* Figma 11137:9114: Menü links, Logo in voller Größe mittig, Konto rechts. Das Menü baut
+     magazin.js – ohne JavaScript bleiben Home und Magazin im Header stehen. */
+  .js .header__nav .header-item { display: none; }
+  .js .header .header__menu { display: inline-flex; }
+  /* Ohne JavaScript (wie vor dem Menü): kleines Logo links, daneben Home und Magazin */
+  html:not(.js) .header__nav { gap: 24px; }
+  html:not(.js) .header .header__logo--mobile { display: block; margin-right: auto; }
+  html:not(.js) .header .header__logo--desktop, html:not(.js) .header__tools { display: none; }
 
   .intro { padding-block: 24px; } /* Figma 9146:3392 */
   .lead { font-size: 16px; letter-spacing: 0; } /* reading/s-regular */
