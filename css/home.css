@@ -221,6 +221,7 @@
   object-fit: cover;
   mix-blend-mode: soft-light;
   opacity: 0.7; /* Figma: 50 % – auf Ulfs Wunsch stärker */
+  filter: grayscale(1); /* Figma 10997:4859: Bildfüllung mit Sättigung -1 */
   pointer-events: none;
 }
 /* Glow, der dem Mauszeiger folgt (Figma 11096:7702: Kreis 447px, Weiß → transparent, 20 %).
