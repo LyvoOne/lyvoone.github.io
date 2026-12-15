@@ -139,19 +139,25 @@
   var cards = document.querySelector('.hcards');
   if (cards && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     var cardEls = cards.querySelectorAll('.hcard');
+    var glowEls = Array.prototype.map.call(cardEls, function (c) {
+      var g = document.createElement('div');
+      g.className = 'hcard__glow';
+      c.appendChild(g);
+      return g;
+    });
     // Der Glow zieht dem Zeiger weich nach: Pro Bild schließt er einen Teil des Abstands.
     var tx = 0, ty = 0, gx = 0, gy = 0, running = false, inside = false;
     var EASE = 0.0225;
     var placeGlow = function () {
       gx += (tx - gx) * EASE;
       gy += (ty - gy) * EASE;
-      Array.prototype.forEach.call(cardEls, function (c) {
-        var r = c.getBoundingClientRect();
-        c.style.setProperty('--mx', (gx - r.left).toFixed(1) + 'px');
-        c.style.setProperty('--my', (gy - r.top).toFixed(1) + 'px');
+      // Erst alle Kacheln messen, dann schreiben: Sonst rechnet der Browser je Kachel neu.
+      var rects = Array.prototype.map.call(cardEls, function (c) { return c.getBoundingClientRect(); });
+      glowEls.forEach(function (g, i) {
+        g.style.transform = 'translate(' + (gx - rects[i].left).toFixed(1) + 'px, ' + (gy - rects[i].top).toFixed(1) + 'px)';
       });
-      // Weiterlaufen, solange die Maus auf den Kacheln ist oder der Glow noch nachzieht.
-      if (inside || Math.abs(tx - gx) > 0.5 || Math.abs(ty - gy) > 0.5) requestAnimationFrame(placeGlow);
+      // Weiterlaufen, solange der Glow noch nachzieht; die nächste Bewegung startet ihn wieder.
+      if (Math.abs(tx - gx) > 0.5 || Math.abs(ty - gy) > 0.5) requestAnimationFrame(placeGlow);
       else running = false;
     };
     var start = function () {
@@ -167,6 +173,7 @@
       if (reduced) { gx = tx; gy = ty; }
       start();
     });
+    onScrollFrame(function () { if (inside) start(); }); // Maus steht, die Kacheln bewegen sich
     cards.addEventListener('pointerleave', function () { inside = false; cards.classList.remove('is-glow'); });
   }
 

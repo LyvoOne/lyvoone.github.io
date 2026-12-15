@@ -226,17 +226,20 @@
   pointer-events: none;
 }
 /* Glow, der dem Mauszeiger folgt (Figma 11096:7702: Kreis 447px, Weiß → transparent, 20 %).
-   --mx/--my setzt home.js je Kachel, so läuft der Glow nahtlos über die Kachelgrenzen. */
-.hcard::after {
-  content: "";
+   home.js legt ihn in jede Kachel und verschiebt ihn, so läuft er nahtlos über die Kachelgrenzen.
+   Nur transform ändert sich: Der Browser muss weder Stile der Texte neu berechnen noch neu zeichnen. */
+.hcard__glow {
   position: absolute;
-  inset: 0;
-  background: radial-gradient(circle 223.665px at var(--mx, -999px) var(--my, -999px), rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0)); /* Figma: 20 % – auf Ulfs Wunsch 10 % */
+  top: -224px; /* Mittelpunkt auf der oberen linken Ecke der Kachel */
+  left: -224px;
+  width: 448px;
+  height: 448px;
+  background: radial-gradient(circle 223.665px, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0)); /* Figma: 20 % – auf Ulfs Wunsch 10 % */
   opacity: 0;
   transition: opacity 0.6s ease;
   pointer-events: none;
 }
-.hcards.is-glow .hcard::after { opacity: 1; }
+.hcards.is-glow .hcard__glow { opacity: 1; will-change: transform; }
 .hcard__head, .hcard__text { position: relative; z-index: 1; }
 .hcard__head { display: flex; flex-direction: column; gap: 16px; }
 .hcard__title {
