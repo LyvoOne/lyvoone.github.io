@@ -791,7 +791,7 @@ textarea.field__control { height: 136px; padding-block: 7px; resize: vertical; }
   .ahead__in { display: flex; flex-direction: column; gap: 24px; padding-block: 24px; }
   .ahead__share { display: none; }
   .ahead__back { order: 0; align-self: flex-start; margin-bottom: 0; }
-  .ahead__title { order: 1; font-size: 48px; letter-spacing: -0.96px; } /* heading/xl */
+  .ahead__title { order: 1; font-size: 40px; line-height: 1.1; letter-spacing: -0.8px; } /* heading/l (Figma 9124:755): Erode 40/1.1/-2 % */
   .ahead__meta { order: 2; flex-direction: row; align-items: flex-start; justify-content: space-between; gap: 4px; margin-top: 0; font-size: 14px; }
   .ahead__lead { order: 3; }
   .ahead__author { order: 4; gap: 8px; margin-top: 0; }
