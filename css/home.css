@@ -368,8 +368,8 @@
 }
 .hnews__text { max-width: 648px; }
 .hnews__text[hidden], .hnews .btn[hidden] { display: none; }
-/* Hinweis zur Abmeldung und Datenschutzerklärung (von main) */
-.hnews__note { font-size: 14px; line-height: 1.4; color: var(--primary-subtle); }
+/* Hinweis zur Abmeldung und Datenschutzerklärung (Figma 13084:2693: reading/xs-regular, 516px wie das Formular) */
+.hnews__note { max-width: 516px; font-size: 14px; line-height: 1.5; color: var(--primary-subtle); }
 .hnews__note a { text-decoration: underline; text-underline-position: from-font; }
 .hnews__note a:hover { color: var(--primary); }
 .hnews__form { display: flex; flex-direction: column; align-items: center; gap: 24px; width: 100%; max-width: 516px; }
