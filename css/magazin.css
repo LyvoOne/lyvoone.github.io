@@ -797,6 +797,7 @@ textarea.field__control { height: 136px; padding-block: 7px; resize: vertical; }
   .ahead__author { order: 4; gap: 8px; margin-top: 0; }
   .ahead .avatar { width: 40px; height: 40px; }
   .ahead__who { gap: 4px; font-size: 14px; }
+  .ahead__who span { line-height: 1.5; } /* Figma 9124:723: Rolle in reading/xs-regular (14/1.5) */
   .ahead__time { gap: 8px; }
   .ahead__time .clock--l { display: none; }
   .ahead__time .clock--s { display: block; }
