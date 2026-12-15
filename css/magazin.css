@@ -497,6 +497,8 @@ main.login { flex: 1; display: flex; align-items: center; justify-content: cente
 .hero { max-width: var(--page); margin-inline: auto; padding-bottom: 48px; }
 /* Ab 1440px Breite wächst das Bild nicht weiter in die Höhe (810px wie im Figma-Layout) */
 .hero__img { position: relative; width: 100%; aspect-ratio: 1200 / 675; max-height: 810px; }
+/* Figma 13086:3003: Bild oben verankern, damit der Kopf auch auf breiten Bildschirmen (max. 810px hoch) sichtbar bleibt */
+.hero__img--top img { object-position: 50% 20%; }
 .hero figcaption { margin-top: 24px; padding-inline: var(--gutter); color: var(--primary-subtle); }
 .hero figcaption span { display: block; max-width: 720px; }
 
