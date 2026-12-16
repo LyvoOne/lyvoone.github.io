@@ -151,9 +151,11 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: grayscale(1);
+  filter: grayscale(1) var(--tune,);
   transition: filter var(--ease);
 }
+/* Figma-Belichtung je Bild: --tune hellt nach (Figma 13084:2590: Belichtung +0,19 ≈ brightness 1,35, contrast 0,9) */
+.hteaser__img--bright { --tune: brightness(1.35) contrast(0.9); }
 /* Einfärbung wie in Figma: Primary als Screen-Ebene über dem Graustufenbild */
 .hteaser__img::after {
   content: "";
@@ -166,7 +168,7 @@
 /* Hover/Fokus: Bild wird wieder farbig – nur mit Maus, auf Touch gibt es keinen Hover */
 @media (hover: hover) {
   .hteaser__link:hover .hteaser__img img,
-  .hteaser__link:focus-visible .hteaser__img img { filter: grayscale(0); }
+  .hteaser__link:focus-visible .hteaser__img img { filter: grayscale(0) var(--tune,); }
   .hteaser__link:hover .hteaser__img::after,
   .hteaser__link:focus-visible .hteaser__img::after { opacity: 0; }
 }
