@@ -12,9 +12,8 @@
   <link rel="manifest" href="../site.webmanifest">
   <link rel="stylesheet" href="../fonts/fonts.css">
   <link rel="stylesheet" href="../css/magazin.css">
-  <link rel="stylesheet" href="../css/styles.css">
 </head>
-<body class="status-page">
+<body>
 <header class="header is-light">
   <div class="wrap header__in">
     <nav class="header__nav" aria-label="Hauptnavigation">
@@ -30,23 +29,18 @@
   </div>
 </header>
 
-  <main class="card">
-    <a class="card__logo" href="../index.html">
-      <img src="../images/logo.svg" alt="Lyvo One – zur Startseite" width="137" height="32">
-    </a>
-    <h1 class="card__title">Vom Newsletter abmelden</h1>
-
+  <!-- Aufbau wie nl/email_confirmation_pending.html (Figma 13084:2724), Formular wie beim Login (Figma 12821:655) -->
+  <main class="nlsuccess">
+    <h1 class="h2 nlsuccess__text">Vom Newsletter abmelden</h1>
     <!-- TODO CleverReach: Adresse des Abmeldeformulars als action eintragen und
          den Feldnamen prüfen. Solange sie fehlt, sendet das Formular nichts. -->
-    <form class="form" method="post" action="#">
+    <form class="nlsuccess__form" method="post" action="#">
       <div class="field">
-        <label class="field__label" for="unsubscribe-email">Deine E-Mail-Adresse</label>
-        <input class="input" id="unsubscribe-email" type="email" name="email" autocomplete="email" required>
+        <label class="field__label caps" for="unsubscribe-email">Deine E-Mail-Adresse</label>
+        <input class="field__control" id="unsubscribe-email" type="email" name="email" autocomplete="email" required>
       </div>
-      <button class="button button--small" type="submit">Abmelden</button>
+      <button class="btn caps" type="submit">Abmelden</button>
     </form>
-
-    <p class="card__meta">Lyvo One GmbH<br>Herzogspitalstraße 24 · 80331 München · <a href="mailto:hello@lyvo.one">hello@lyvo.one</a></p>
   </main>
 
 <footer>

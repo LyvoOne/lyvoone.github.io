@@ -12,9 +12,8 @@
   <link rel="manifest" href="../site.webmanifest">
   <link rel="stylesheet" href="../fonts/fonts.css">
   <link rel="stylesheet" href="../css/magazin.css">
-  <link rel="stylesheet" href="../css/styles.css">
 </head>
-<body class="status-page">
+<body>
 <header class="header is-light">
   <div class="wrap header__in">
     <nav class="header__nav" aria-label="Hauptnavigation">
@@ -30,15 +29,12 @@
   </div>
 </header>
 
-  <main class="card">
-    <a class="card__logo" href="../index.html">
-      <img src="../images/logo.svg" alt="Lyvo One – zur Startseite" width="137" height="32">
-    </a>
-    <h1 class="card__title">Du bist abgemeldet.</h1>
-    <p class="card__text">Danke, dass du ein Stück des Weges mit uns gegangen bist. Wenn du es dir anders überlegst, kannst du dich jederzeit wieder anmelden.</p>
+  <!-- Aufbau wie nl/email_confirmation_pending.html (Figma 13084:2724) -->
+  <main class="nlsuccess">
+    <h1 class="h2 nlsuccess__text">Du bist abgemeldet.</h1>
+    <p class="nlsuccess__hint">Danke, dass du ein Stück des Weges mit uns gegangen bist. Wenn du es dir anders überlegst, kannst du dich jederzeit wieder anmelden.</p>
     <!-- Die Anmeldung steht auf der Startseite -->
-    <a class="button" href="../index.html">Wieder anmelden</a>
-    <p class="card__meta">Lyvo One GmbH<br>Herzogspitalstraße 24 · 80331 München · <a href="mailto:hello@lyvo.one">hello@lyvo.one</a></p>
+    <a class="btn caps" href="../index.html#newsletter-form">Wieder anmelden</a>
   </main>
 
 <footer>
