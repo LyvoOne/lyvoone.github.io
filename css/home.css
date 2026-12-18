@@ -13,12 +13,6 @@
   color: var(--primary-subtle);
 }
 
-/* Figma: button, type=secondary, icon-only (Pfeile der Teaser-Reihe) */
-.iconbtn--secondary { background: var(--primary-5); color: var(--primary); transition: background-color var(--ease), color var(--ease); }
-.iconbtn--secondary:hover { background: var(--primary-10); }
-.iconbtn--secondary:disabled { background: var(--primary-5); color: var(--primary-muted); cursor: default; }
-
-
 /* ───────── Header über dem Titelbild ─────────
    Oben transparent mit dunkler Schrift (Figma: inverted=no, transparent=yes). Sobald
    gescrollt wird, fadet er in die helle Variante (inverted=no, transparent=no). */
@@ -385,7 +379,6 @@
 .hnews__field.is-error .field__control { color: var(--primary); }
 .hnews__field.is-error .field__control:not(:hover):not(:focus) { background: var(--primary-5); }
 .hnews__field .field__error { font-size: 16px; line-height: 1.5; text-align: left; }
-
 
 /* ───────── Tablet ───────── */
 

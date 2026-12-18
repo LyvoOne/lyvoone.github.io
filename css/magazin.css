@@ -104,7 +104,6 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 
 /* Figma: caps/l = .caps (14px), caps/m (12px), caps/s (10px) */
 .caps--m { font-size: 12px; letter-spacing: 1.2px; }
-.caps--s { font-size: 10px; letter-spacing: 1px; }
 
 /* Figma: heading/xxl (Erode 64/1/0) und heading/xl (Erode 48/1.1/-2 %) */
 .h1 {
@@ -394,10 +393,6 @@ main.login { flex: 1; display: flex; align-items: center; justify-content: cente
 .legal__text a:hover { color: var(--primary); }
 /* Sprungziele #datenschutz, #newsletter unter dem Header */
 .legal__text section[id] { scroll-margin-top: calc(var(--header-h) + 24px); }
-/* Porträt auf „Wer wir sind“, im Stil der Rechtstexte */
-.legal__portrait { display: flex; flex-direction: column; align-items: center; gap: 16px; }
-.legal__portrait img { width: 240px; height: auto; aspect-ratio: 1; border-radius: var(--r-medium); object-fit: cover; }
-.legal__portrait figcaption { font-size: 16px; line-height: 1.3; color: var(--primary-subtle); }
 
 /* ───────── Footer ───────── */
 
@@ -577,9 +572,6 @@ main.login { flex: 1; display: flex; align-items: center; justify-content: cente
 .quote { display: flex; flex-direction: column; gap: 24px; }
 .quote__foot { display: flex; align-items: center; gap: 24px; }
 .quote__foot span { flex: 1 0 0; font-weight: 500; font-size: 20px; line-height: 1.5; }
-
-.block--fazit { gap: 24px; }
-.rule { height: 1px; background: var(--primary-20); }
 
 .box--author { background: var(--highlight-20); }
 .author__name { font-weight: 500; font-size: 24px; line-height: 1.3; }
