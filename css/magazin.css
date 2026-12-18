@@ -726,9 +726,15 @@ textarea.field__control { height: 136px; padding-block: 7px; resize: vertical; }
 .mistake__in > .btn { width: auto; }
 .btn:hover { background: var(--highlight); }
 /* Newsletter-Erfolg (Figma 13084:2724): Satz in heading/xl, Button „Zurück“, mittig */
-.nlsuccess { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 48px; padding: 192px 48px; text-align: center; }
+/* Mindesthöhe wie beim Login: Footer immer unten, Inhalt mittig dazwischen */
+body:has(> main.nlsuccess) { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }
+.nlsuccess { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 48px; padding: 96px 48px; text-align: center; }
 .nlsuccess__text { max-width: 774px; margin: 0; }
 .nlsuccess__hint { max-width: 516px; margin: -24px 0 0; font-size: 16px; line-height: 1.5; color: var(--primary-subtle); } /* nicht in Figma 13084:2724: Spam-Hinweis, 24px unter dem Text */
+/* Abmeldeformular: Feld und Button wie beim Login, 516px breit, 24px Abstand */
+.nlsuccess__form { display: flex; flex-direction: column; align-items: center; gap: 24px; width: 100%; max-width: 516px; }
+.nlsuccess__form .field { width: 100%; }
+.nlsuccess__form .field__label { justify-content: center; }
 
 /* ───────── Weiterlesen ───────── */
 
@@ -757,7 +763,7 @@ textarea.field__control { height: 136px; padding-block: 7px; resize: vertical; }
 
   .h1 { font-size: 40px; line-height: 1.1; letter-spacing: -0.8px; } /* Erode 40/1.1/-2 % wie heading/m (Artikel-Kopf 9124:717, Magazin-Intro 9146:3392) */
   .h2 { font-size: 36px; letter-spacing: -0.72px; }
-  .nlsuccess { padding: 120px 16px; }
+  .nlsuccess { padding: 64px 16px; }
 
   .header__in { gap: 16px; padding-block: 16px; }
   .header__nav { gap: 8px; }
