@@ -493,6 +493,9 @@ main.login { flex: 1; display: flex; align-items: center; justify-content: cente
 .avatar img { width: 100%; height: 100%; object-fit: cover; }
 .avatar::after { content: ""; position: absolute; inset: 0; background: var(--dark); mix-blend-mode: screen; }
 .avatar--xl { width: 156px; height: 156px; }
+/* Redaktion: LO-Zeichen aus Figma 13652:3547, ohne Foto-Grund und ohne Abdunklung */
+.avatar--logo { background: none; }
+.avatar--logo::after { content: none; }
 
 .hero { max-width: var(--page); margin-inline: auto; padding-bottom: 48px; }
 /* Ab 1440px Breite wächst das Bild nicht weiter in die Höhe (810px wie im Figma-Layout) */
