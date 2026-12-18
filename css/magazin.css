@@ -1,0 +1,825 @@
+/* Lyvo One – Homepage, Magazin, Artikel, Impressum und Newsletter-Seiten
+   Tokens und Maße aus Figma (Lyvo-One-Website, Seite „Magazine“). Schriften: fonts/fonts.css (selbst gehostet). */
+
+:root {
+  --primary: #160d25;
+  --primary-subtle: rgba(22, 13, 37, 0.7);
+  --primary-20: rgba(31, 4, 96, 0.2);
+  --primary-10: rgba(31, 4, 96, 0.1); /* Figma: #1f0460 – 10 % */
+  --primary-muted: rgba(22, 13, 37, 0.5);
+  --primary-5: rgba(31, 4, 96, 0.05);
+  --inv: #fcfcfd;
+  --inv-subtle: rgba(252, 252, 253, 0.7);
+  --inv-muted: rgba(252, 252, 253, 0.5);
+  --inv-20: rgba(252, 252, 253, 0.2);
+  --inv-10: rgba(252, 252, 253, 0.1);
+  --dark: #1f141e;
+  --highlight: #c16276;
+  --highlight-20: rgba(193, 98, 118, 0.2);
+  --highlight-40: rgba(193, 98, 118, 0.4);
+  --highlight-0: rgba(193, 98, 118, 0);
+  --negative: #b14945;
+
+  --r-small: 4px;
+  --r-medium: 8px;
+  --gutter: 48px;
+  --header-h: 92px;
+  --page: 1920px;
+  /* Abstand zwischen Viewport-Rand und zentrierter Fläche (max. 1920px) */
+  --bleed: max(0px, (100vw - var(--page)) / 2);
+
+  --serif: "Erode", Georgia, serif;
+  --sans: "Zalando Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ease: 550ms cubic-bezier(0, 0, 0.58, 1); /* ease-out – bewusst sanft, damit der Fade sichtbar bleibt */
+  --ease-panel: 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Display P3: Das Figma-Dokument ist in P3 angelegt – die Hex-Werte dort sind P3-Werte.
+   Browser mit P3-Unterstützung bekommen dieselben Zahlen im P3-Farbraum, alle anderen
+   die sRGB-Werte oben. */
+@supports (color: color(display-p3 1 1 1)) {
+  :root {
+    --primary: color(display-p3 0.0863 0.0510 0.1451);
+    --primary-subtle: color(display-p3 0.0863 0.0510 0.1451 / 0.7);
+    --primary-20: color(display-p3 0.1216 0.0157 0.3765 / 0.2);
+    --primary-10: color(display-p3 0.1216 0.0157 0.3765 / 0.1);
+    --primary-muted: color(display-p3 0.0863 0.0510 0.1451 / 0.5);
+    --primary-5: color(display-p3 0.1216 0.0157 0.3765 / 0.05);
+    --inv: color(display-p3 0.9882 0.9882 0.9922);
+    --inv-subtle: color(display-p3 0.9882 0.9882 0.9922 / 0.7);
+    --inv-muted: color(display-p3 0.9882 0.9882 0.9922 / 0.5);
+    --inv-20: color(display-p3 0.9882 0.9882 0.9922 / 0.2);
+    --inv-10: color(display-p3 0.9882 0.9882 0.9922 / 0.1);
+    --dark: color(display-p3 0.1216 0.0784 0.1176);
+    --highlight: color(display-p3 0.7569 0.3843 0.4627);
+    --highlight-20: color(display-p3 0.7569 0.3843 0.4627 / 0.2);
+    --highlight-40: color(display-p3 0.7569 0.3843 0.4627 / 0.4);
+    --highlight-0: color(display-p3 0.7569 0.3843 0.4627 / 0);
+    --negative: color(display-p3 0.6941 0.2863 0.2706);
+  }
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+/* Soft Scroll (Lenis) übernimmt das Scrollen, sobald es aktiv ist */
+html.lenis, html.lenis body { height: auto; }
+html.lenis { scroll-behavior: auto; }
+[data-lenis-prevent] { overscroll-behavior: contain; }
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-weight: 350;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--primary);
+  background: var(--inv);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+body.is-dark { background: var(--primary); color: var(--inv); }
+
+h1, h2, h3, p, ul, figure, blockquote { margin: 0; }
+img { display: block; }
+a { color: inherit; text-decoration: none; }
+button, input, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+
+:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+.wrap { max-width: var(--page); margin-inline: auto; padding-inline: var(--gutter); }
+
+.caps {
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  font-stretch: 110%; /* Figma: caps-Stile mit wdth 110 */
+}
+
+/* Figma: caps/l = .caps (14px), caps/m (12px), caps/s (10px) */
+.caps--m { font-size: 12px; letter-spacing: 1.2px; }
+
+/* Figma: heading/xxl (Erode 64/1/0) und heading/xl (Erode 48/1.1/-2 %) */
+.h1 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 64px;
+  line-height: 1;
+}
+.h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 48px;
+  line-height: 1.1;
+  letter-spacing: -0.96px;
+}
+
+/* ───────── Header ───────── */
+
+/* 4px zusätzliche Höhe unten: dort sitzt die Lesefortschritt-Linie */
+.header {
+  --h-fg: var(--inv);
+  --h-fg-subtle: var(--inv-subtle);
+  --h-hover: var(--inv-10);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  padding-bottom: 4px;
+  background: var(--primary);
+  color: var(--h-fg);
+  /* Innenliegende Linie unten (Figma 9155:5824: dunkel primary-inverted-10, hell primary-10) */
+  box-shadow: inset 0 -1px 0 var(--inv-10);
+  transition: background-color var(--ease), color var(--ease), box-shadow var(--ease);
+}
+/* Helle Variante (Figma: header, inverted=no) – auf der Artikelseite ab dem Titelbild */
+.header.is-light {
+  --h-fg: var(--primary);
+  --h-fg-subtle: var(--primary-subtle);
+  --h-hover: var(--primary-5);
+  background: var(--inv);
+  box-shadow: inset 0 -1px 0 var(--primary-10);
+}
+.header svg { display: block; }
+.header__in {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  padding-block: 24px;
+}
+/* Lesefortschritt: 4px-Linie am unteren Rand innerhalb des Headers */
+.progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--highlight);
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left center;
+  pointer-events: none;
+}
+.header__nav { flex: 1 0 0; display: flex; align-items: center; gap: 48px; min-width: 0; }
+.header__tools { flex: 1 0 0; display: flex; align-items: center; justify-content: flex-end; gap: 16px; }
+.header__logo { flex: none; color: inherit; }
+.header .header__logo--mobile, .header .header__menu { display: none; }
+
+.header-item {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  border-bottom: 2px solid transparent;
+  color: var(--h-fg);
+  transition: color var(--ease), border-color var(--ease);
+}
+.header-item:hover { color: var(--h-fg-subtle); }
+.header-item[aria-current="page"] { border-bottom-color: var(--h-fg); }
+.header-item[aria-current="page"]:hover { color: var(--h-fg); }
+
+/* Ghost-Icon-Buttons */
+.iconbtn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 4px;
+  border-radius: var(--r-small);
+  transition: background-color var(--ease);
+}
+.iconbtn--lg { width: 56px; height: 56px; }
+.iconbtn:hover { background: var(--primary-5); }
+.iconbtn--inv:hover { background: var(--inv-10); }
+.header .iconbtn:hover { background: var(--h-hover); }
+
+/* ───────── Mobile-Navigation ─────────
+   Figma 11137:10427: vollflächig in Highlight, oben der Schließen-Button an der Stelle des
+   Menü-Buttons, Einträge in heading/m, unten die rechtlichen Links.
+   Öffnen: Die Fläche wächst als Kreis aus dem Menü-Button (--mx/--my/--mr setzt magazin.js),
+   Einträge und Links rücken gestaffelt von unten nach. Schließen läuft schneller zurück. */
+.mnav {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--highlight);
+  color: var(--inv);
+  clip-path: circle(0px at var(--mx, 36px) var(--my, 36px));
+  visibility: hidden;
+  transition: clip-path 420ms cubic-bezier(0.55, 0, 0.55, 0.2), visibility 0s linear 420ms;
+}
+.mnav.is-open {
+  clip-path: circle(var(--mr, 150vmax) at var(--mx, 36px) var(--my, 36px));
+  visibility: visible;
+  transition: clip-path 760ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
+}
+.mnav__bar { flex: none; display: flex; align-items: center; padding: 16px; }
+.mnav__close svg { display: block; transform: rotate(-90deg); transition: transform 420ms ease; }
+.mnav.is-open .mnav__close svg { transform: none; transition: transform 760ms cubic-bezier(0.22, 1, 0.36, 1) 120ms; }
+.mnav__links { flex: 1 0 auto; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 16px; }
+.mnav__link {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 40px;
+  line-height: 1.1;
+  letter-spacing: -0.8px;
+  color: var(--inv-muted);
+}
+.mnav__link:hover, .mnav__link[aria-current="page"] { color: var(--inv); }
+.mnav__legal { flex: none; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 16px; }
+.mnav__legal .linkbtn[aria-current="page"] { color: var(--inv); }
+/* Gestaffeltes Einrücken: --i zählt die Einträge durch */
+.mnav__link, .mnav__legal {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition: opacity 200ms ease, transform 0s linear 420ms, color var(--ease);
+}
+.mnav.is-open .mnav__link, .mnav.is-open .mnav__legal {
+  opacity: 1;
+  transform: none;
+  transition: opacity 600ms ease calc(180ms + var(--i, 0) * 80ms), transform 800ms cubic-bezier(0.22, 1, 0.36, 1) calc(180ms + var(--i, 0) * 80ms), color var(--ease);
+}
+html.is-menu-open { overflow: hidden; }
+@media (min-width: 768px) { .mnav { display: none; } }
+
+/* ───────── Übersicht ───────── */
+
+.intro { padding-block: 96px; } /* Figma 5639:567 */
+.intro__text { display: flex; flex-direction: column; gap: 24px; max-width: 720px; }
+.lead { font-size: 20px; line-height: 1.5; letter-spacing: 0.2px; color: var(--inv-subtle); } /* Figma: reading/m-regular */
+
+.filters {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 96px; /* Platz der 48px hohen Suchzeile bleibt erhalten */
+  padding-bottom: 48px;
+}
+.chips { display: flex; align-items: center; gap: 8px; }
+.chip {
+  flex: none;
+  height: 40px;
+  padding: 8px 24px;
+  border-radius: 9999px;
+  color: var(--inv-subtle);
+  transition: color var(--ease), background-color var(--ease);
+}
+/* Figma: badge-button – default / hover / active */
+.chip:hover { background: var(--inv-10); color: var(--inv); }
+.chip[aria-pressed="true"], .chip[aria-pressed="true"]:hover { background: var(--highlight); color: var(--inv); }
+
+.search {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 318px;
+  height: 48px;
+  padding: 8px 24px;
+  border-radius: 9999px;
+  background: var(--inv-10);
+  transition: background-color var(--ease), box-shadow var(--ease);
+  cursor: text;
+}
+.search:hover { background: var(--inv-20); }
+.search:focus-within { box-shadow: inset 0 0 0 2px var(--inv); }
+.search__icon { flex: none; color: var(--inv-subtle); transition: color var(--ease); }
+.search:focus-within .search__icon { color: var(--inv); }
+.search input {
+  flex: 1 0 0;
+  min-width: 0;
+  background: none;
+  border: 0;
+  outline: 0;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--inv);
+}
+.search input::-webkit-search-cancel-button { display: none; }
+
+.teasers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 48px 24px;
+}
+.teasers--page { padding-bottom: 48px; }
+.teasers__empty { grid-column: 1 / -1; color: var(--inv-subtle); font-size: 20px; padding-block: 24px; }
+
+/* Figma: article-teaser, variant=magazine – Bild mit Radius, Text ohne Fläche darunter */
+.teaser {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--r-medium);
+  color: var(--inv);
+}
+.teaser[hidden] { display: none; }
+.teaser__img {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--r-medium);
+  overflow: hidden;
+  opacity: 0.8;
+  transition: opacity var(--ease);
+}
+.teaser__img img, .hero__img img, .media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.teaser__body { flex: 1 0 auto; display: flex; flex-direction: column; transition: color var(--ease); }
+.teaser__title { padding-block: 16px 8px; font-weight: 500; font-size: 20px; line-height: 1.5; transition: color var(--ease); } /* Figma 8965:2523: reading/m-bold */
+.teaser__summary {
+  color: var(--inv-subtle);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  transition: color var(--ease);
+}
+.teaser__meta {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: auto;
+  padding-top: 24px;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1;
+}
+.teaser__meta svg { flex: none; }
+/* Hover/Fokus: Bild voll deckend, nur der Titel wird Highlight – Summary und Lesezeit bleiben */
+.teaser:hover .teaser__img, .teaser:focus-visible .teaser__img { opacity: 1; }
+.teaser:hover .teaser__title, .teaser:focus-visible .teaser__title { color: var(--highlight); }
+
+/* ───────── Login (Figma 12821:655, Prototyp) ─────────
+   Formular mittig zwischen Header und Footer; Felder 516px breit, 24px Abstand. */
+body:has(> main.login) { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }
+main.login { flex: 1; display: flex; align-items: center; justify-content: center; padding: 48px var(--gutter); }
+.login__form { display: flex; flex-direction: column; align-items: center; gap: 24px; width: 100%; max-width: 516px; }
+.login__field { width: 100%; }
+.login__field .field__label { justify-content: center; }
+/* Fehler wie beim Newsletter: nur die Meldung in negative, linksbündig unter dem Feld */
+.login__form .login__field.is-error .field__label, .login__form .login__field.is-error .field__control { color: var(--primary); }
+.login__form .login__field.is-error .field__control:not(:hover):not(:focus) { background: var(--primary-5); }
+.login__field .field__error { font-size: 16px; line-height: 1.5; text-align: left; }
+
+/* ───────── Rechtstexte (Figma 11120:8611 Impressum, 11282:225 Datenschutzerklärung) ───────── */
+
+.legal { display: flex; flex-direction: column; align-items: center; gap: 48px; padding-block: 96px; text-align: center; }
+.legal__text {
+  display: flex;
+  flex-direction: column;
+  gap: 62px; /* Figma: Leerzeile zwischen den Abschnitten */
+  width: 100%;
+  max-width: 648px;
+  font-size: 20px;
+  line-height: 1.5;
+  letter-spacing: 0.2px;
+  color: var(--primary-subtle);
+}
+.legal__text h2 { margin: 0 0 10px; font: inherit; font-weight: 500; line-height: 1.3; color: var(--primary); }
+.legal__text p { margin: 0; }
+.legal__text p + p { margin-top: 16px; }
+.legal__text a { text-decoration: underline; text-underline-position: from-font; overflow-wrap: anywhere; transition: color var(--ease); }
+.legal__text a:hover { color: var(--primary); }
+/* Sprungziele #datenschutz, #newsletter unter dem Header */
+.legal__text section[id] { scroll-margin-top: calc(var(--header-h) + 24px); }
+
+/* ───────── Footer ───────── */
+
+.footer { background: var(--primary); color: var(--inv); }
+.footer__in { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 48px; }
+.footer__links { display: flex; align-items: center; gap: 24px; }
+.linkbtn {
+  flex: none;
+  padding: 4px;
+  border-radius: var(--r-small);
+  color: var(--inv-subtle);
+  transition: color var(--ease);
+}
+.linkbtn:hover { color: var(--inv); }
+/* Auf hellem Grund (Homepage, Impressum) */
+.linkbtn--onlight { color: var(--primary-subtle); }
+.linkbtn--onlight:hover { color: var(--primary); }
+.linkbtn--icon { display: inline-flex; align-items: center; gap: 8px; }
+.linkbtn--icon svg { flex: none; }
+
+/* ───────── Artikel-Kopf ───────── */
+
+.ahead { background: var(--primary); color: var(--inv); }
+.ahead__in {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 24px;
+  row-gap: 24px;
+  padding-block: 48px;
+}
+.ahead__back { grid-column: 1 / -1; justify-self: start; margin-bottom: 24px; }
+.ahead__title { grid-column: 1; max-width: 720px; }
+.ahead__lead { grid-column: 1; max-width: 720px; }
+.ahead__share { grid-column: 2; grid-row: 2 / span 2; align-self: start; justify-self: end; }
+
+/* Share-Komponente (Figma: share-article). Nach Klick: Check statt Share-Icon,
+   Tooltip links daneben; beides blendet nach 3 s wieder aus. */
+.share { position: relative; display: flex; align-items: center; color: var(--inv); }
+.share__btn { position: relative; }
+.share__icon { display: block; transition: opacity var(--ease); }
+.share__icon--check { position: absolute; inset: 0; margin: auto; opacity: 0; }
+.share.is-copied .share__icon--share { opacity: 0; }
+.share.is-copied .share__icon--check { opacity: 1; }
+.share__tip {
+  position: absolute;
+  right: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 10px 16px;
+  border-radius: 9999px;
+  background:
+    linear-gradient(var(--primary-muted), var(--primary-muted)),
+    linear-gradient(var(--inv-10), var(--inv-10));
+  color: var(--inv);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--ease);
+}
+.share.is-copied .share__tip { opacity: 1; }
+.ahead__author { grid-column: 1; display: flex; align-items: center; gap: 16px; margin-top: 24px; }
+.ahead__meta {
+  grid-column: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 24px;
+  font-weight: 350;
+  font-size: 16px;
+  line-height: 1;
+}
+.ahead__time { display: flex; align-items: center; gap: 4px; color: var(--inv-subtle); }
+.ahead__time .clock--s { display: none; }
+.ahead__who { display: flex; flex-direction: column; gap: 8px; font-weight: 350; font-size: 16px; line-height: 1; }
+.ahead .avatar { width: 48px; height: 48px; }
+.ahead__who span { color: var(--inv-subtle); }
+
+.avatar {
+  position: relative;
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #fff;
+  isolation: isolate;
+}
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+.avatar::after { content: ""; position: absolute; inset: 0; background: var(--dark); mix-blend-mode: screen; }
+.avatar--xl { width: 156px; height: 156px; }
+/* Redaktion: LO-Zeichen aus Figma 13652:3547, ohne Foto-Grund und ohne Abdunklung */
+.avatar--logo { background: none; }
+.avatar--logo::after { content: none; }
+
+.hero { max-width: var(--page); margin-inline: auto; padding-bottom: 48px; }
+/* Ab 1440px Breite wächst das Bild nicht weiter in die Höhe (810px wie im Figma-Layout) */
+.hero__img { position: relative; width: 100%; aspect-ratio: 1200 / 675; max-height: 810px; }
+/* Figma 13086:3003: Bild oben verankern, damit der Kopf auch auf breiten Bildschirmen (max. 810px hoch) sichtbar bleibt */
+.hero__img--top img { object-position: 50% 20%; }
+.hero figcaption { margin-top: 24px; padding-inline: var(--gutter); color: var(--primary-subtle); }
+.hero figcaption span { display: block; max-width: 720px; }
+
+/* ───────── Artikel-Inhalt ───────── */
+
+.abody { position: relative; max-width: var(--page); margin-inline: auto; }
+
+.block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 24px var(--gutter);
+}
+.block > * { width: 100%; max-width: 720px; }
+.block [data-toc], .block h2 { scroll-margin-top: calc(var(--header-h) + 32px); }
+
+.h3 { font-weight: 500; font-size: 20px; line-height: 1.5; }
+.rich { font-size: 20px; line-height: 1.5; letter-spacing: 0.2px; }
+.rich > * + * { margin-top: 16px; }
+.rich ul { padding-left: 30px; list-style: disc; }
+/* Textlinks im Artikel (wie in den Rechtstexten: unterstrichen) */
+.rich a { text-decoration: underline; text-underline-position: from-font; transition: color var(--ease); }
+.rich a:hover { color: var(--highlight); }
+.mark {
+  background: var(--highlight-20);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Boxen, die am linken Seitenrand anliegen */
+.block--box { padding-left: 0; padding-right: 24px; }
+.box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  width: calc(768px + var(--bleed));
+  max-width: 100%;
+  margin-left: calc(var(--bleed) * -1);
+  padding: 48px 48px 48px calc(var(--gutter) + var(--bleed));
+  border-radius: 0 var(--r-small) var(--r-small) 0;
+}
+.block--box > .box { max-width: calc(100% + var(--bleed)); }
+.box > * { width: 100%; }
+.box > .avatar { width: 156px; }
+
+.block--summary { padding-block: 0 48px; padding-right: 72px; } /* Figma 8963:1220: 48px Abstand nach unten */
+.box--summary {
+  width: calc(816px + var(--bleed));
+  background: var(--highlight);
+  color: var(--inv);
+  border-radius: 0 var(--r-medium) var(--r-medium) 0;
+}
+.box--summary .rich { max-width: 700px; }
+.summary-item { display: flex; align-items: flex-start; gap: 16px; font-size: 20px; letter-spacing: 0.2px; }
+.summary-item__num {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin-top: 4px;
+  border: 1px solid var(--inv);
+  border-radius: 50%;
+  font-size: 16px;
+  letter-spacing: 0;
+}
+
+.media { position: relative; aspect-ratio: 16 / 9; border: 1px solid var(--primary-20); border-radius: var(--r-small); overflow: hidden; }
+
+.quote { display: flex; flex-direction: column; gap: 24px; }
+.quote__foot { display: flex; align-items: center; gap: 24px; }
+.quote__foot span { flex: 1 0 0; font-weight: 500; font-size: 20px; line-height: 1.5; }
+
+.box--author { background: var(--highlight-20); }
+.author__name { font-weight: 500; font-size: 24px; line-height: 1.3; }
+.author__name span { display: block; color: var(--primary-subtle); }
+
+.box--sources { background: var(--primary-5); }
+.sources__title { font-weight: 500; font-size: 24px; line-height: 1.3; }
+.source { display: flex; flex-direction: column; gap: 4px; font-size: 20px; letter-spacing: 0.2px; }
+.source small { font-size: 14px; letter-spacing: 0; color: var(--primary-subtle); transition: color var(--ease); }
+.source:hover small { color: var(--primary); text-decoration: underline; }
+
+/* ───────── Inhaltsverzeichnis Desktop ───────── */
+
+.toc-rail {
+  position: absolute;
+  top: -50px;
+  bottom: 0;
+  right: var(--gutter);
+  width: 318px;
+  pointer-events: none;
+}
+.toc {
+  position: sticky;
+  top: var(--header-h);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: calc(100vh - var(--header-h));
+  padding-top: 48px;
+  overflow-y: auto;
+  pointer-events: auto;
+}
+/* Figma 8957:750: Titel als caps/m ohne Linie, Einträge 16px */
+.toc__title { padding-block: 8px; }
+.toc__list { list-style: none; padding: 0; }
+.toc__link {
+  display: block;
+  padding-block: 4px;
+  font-weight: 350;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--primary-subtle); /* primary-muted (50 %) bleibt unter 4,5:1 Kontrast */
+  transition: color var(--ease);
+}
+.toc__link:hover { color: var(--primary); }
+.toc__link[aria-current="true"] { font-weight: 500; color: var(--primary); }
+
+/* ───────── Inhaltsverzeichnis Mobile (sticky unten) ───────── */
+
+.mindex {
+  position: fixed;
+  z-index: 20;
+  left: 50%;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  width: min(100% - 32px, 480px);
+  display: none;
+  flex-direction: column;
+  border-radius: var(--r-medium);
+  overflow: clip;
+  color: var(--inv);
+  background: var(--primary); /* Figma 9140:2674: deckend */
+  transform: translate(-50%, calc(100% + 32px));
+  opacity: 0;
+  transition: transform var(--ease-panel), opacity var(--ease-panel);
+}
+.mindex.is-visible { transform: translate(-50%, 0); opacity: 1; }
+.mindex__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 16px;
+  text-align: left;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.25; /* reading/s-bold: Leiste 52px hoch */
+  transition: padding var(--ease-panel);
+}
+/* Offen: 10px zwischen Titelzeile und Liste (Figma: open=yes) */
+.mindex.is-open .mindex__bar { padding-bottom: 10px; }
+.mindex__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mindex__bar img { flex: none; }
+.mindex__panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--ease-panel); }
+.mindex.is-open .mindex__panel { grid-template-rows: 1fr; }
+.mindex__list {
+  min-height: 0;
+  max-height: calc(100vh - var(--header-h) - 120px);
+  max-height: calc(100dvh - var(--header-h) - 120px);
+  margin: 0;
+  padding: 0 16px;
+  list-style: none;
+  overflow-y: auto;
+  visibility: hidden;
+  transition: visibility 0s 420ms, padding var(--ease-panel);
+}
+.mindex.is-open .mindex__list { visibility: visible; padding-bottom: 16px; transition-delay: 0s; }
+.mindex__link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-block: 4px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--inv-subtle);
+  transition: color var(--ease);
+}
+.mindex__link:hover { color: var(--inv); }
+.mindex__link[aria-current="true"] { font-weight: 500; color: var(--inv); }
+
+/* ───────── Formular „Fehler gefunden?“ ───────── */
+
+.mistake { padding: 48px var(--gutter) 192px; max-width: var(--page); margin-inline: auto; }
+.mistake__in { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; max-width: 720px; }
+.mistake__in[hidden] { display: none; }
+.mistake__in > * { width: 100%; }
+.field { display: flex; flex-direction: column; gap: 8px; }
+.field__label { display: flex; gap: 4px; }
+.field__control {
+  display: block;
+  width: 100%;
+  height: 56px;
+  padding: 8px 16px;
+  border: 1px solid transparent;
+  border-radius: var(--r-small);
+  background: var(--primary-5);
+  font-size: 16px;
+  line-height: 1.5;
+  outline: 0;
+  transition: background-color var(--ease), border-color var(--ease);
+}
+textarea.field__control { height: 136px; padding-block: 7px; resize: vertical; }
+/* Figma 8969:2921: Ruhe primary-5, Hover/Fokus/Fehler primary-10, Fokus zusätzlich 1px Rand primary-10 */
+.field__control:hover, .field.is-error .field__control { background: var(--primary-10); }
+.field__control:focus { background: var(--primary-10); border-color: var(--primary-10); }
+.field__error { display: none; color: var(--negative); }
+.field.is-error .field__label, .field.is-error .field__control { color: var(--negative); }
+.field.is-error .field__error { display: block; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  height: 56px;
+  padding-inline: 24px;
+  border-radius: var(--r-small);
+  background: var(--dark);
+  color: var(--inv);
+  transition: background-color var(--ease);
+}
+.mistake__in > .btn { width: auto; }
+.btn:hover { background: var(--highlight); }
+/* Newsletter-Erfolg (Figma 13084:2724): Satz in heading/xl, Button „Zurück“, mittig */
+.nlsuccess { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 48px; padding: 192px 48px; text-align: center; }
+.nlsuccess__text { max-width: 774px; margin: 0; }
+.nlsuccess__hint { max-width: 516px; margin: -24px 0 0; font-size: 16px; line-height: 1.5; color: var(--primary-subtle); } /* nicht in Figma 13084:2724: Spam-Hinweis, 24px unter dem Text */
+
+/* ───────── Weiterlesen ───────── */
+
+.more { background: var(--primary); color: var(--inv); padding-bottom: 48px; }
+.more__head { padding-block: 48px; }
+
+/* ───────── Tablet: kein Platz für das seitliche Inhaltsverzeichnis ───────── */
+
+@media (max-width: 1199px) {
+  .toc-rail { display: none; }
+  .mindex { display: flex; }
+}
+
+@media (max-width: 1023px) {
+  .teasers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .search { width: 240px; }
+  .filters { overflow: hidden; }
+  .chips { overflow-x: auto; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+}
+
+/* ───────── Mobile ───────── */
+
+@media (max-width: 767px) {
+  :root { --gutter: 16px; --header-h: 76px; }
+
+  .h1 { font-size: 40px; line-height: 1.1; letter-spacing: -0.8px; } /* Erode 40/1.1/-2 % wie heading/m (Artikel-Kopf 9124:717, Magazin-Intro 9146:3392) */
+  .h2 { font-size: 36px; letter-spacing: -0.72px; }
+  .nlsuccess { padding: 120px 16px; }
+
+  .header__in { gap: 16px; padding-block: 16px; }
+  .header__nav { gap: 8px; }
+  /* Figma 11137:9114: Menü links, Logo in voller Größe mittig, Konto rechts. Das Menü baut
+     magazin.js – ohne JavaScript bleiben Home und Magazin im Header stehen. */
+  .js .header__nav .header-item { display: none; }
+  .js .header .header__menu { display: inline-flex; }
+  /* Ohne JavaScript (wie vor dem Menü): kleines Logo links, daneben Home und Magazin */
+  html:not(.js) .header__nav { gap: 24px; }
+  html:not(.js) .header .header__logo--mobile { display: block; margin-right: auto; }
+  html:not(.js) .header .header__logo--desktop, html:not(.js) .header__tools { display: none; }
+
+  .intro { padding-block: 24px; } /* Figma 9146:3392 */
+  .lead { font-size: 16px; letter-spacing: 0; } /* reading/s-regular */
+  .legal { gap: 32px; padding-block: 48px; }
+  .legal__text { gap: 48px; font-size: 18px; letter-spacing: 0; }
+
+  .filters { padding-inline: 0; }
+  .chips { padding-inline: var(--gutter); }
+  .search { display: none; }
+
+  .teasers { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+
+  .footer__in { flex-direction: column; align-items: flex-start; padding-block: 32px; }
+  .footer__links { flex-wrap: wrap; gap: 8px 24px; }
+  /* Heller Footer (Figma: footer, breakpoint=mobile, inverted=yes): mittig, 24px oben und unten */
+  footer:not(.footer) .footer__in { align-items: center; padding-block: 24px; }
+  footer:not(.footer) .footer__links { justify-content: center; }
+
+  /* Artikel-Kopf (Figma 9124:717): Zurück-Link, Titel, Datum und Lesezeit, Intro, Autorin –
+     je 24px Abstand. Ohne Teilen-Button. */
+  .ahead__in { display: flex; flex-direction: column; gap: 24px; padding-block: 24px; }
+  .ahead__share { display: none; }
+  .ahead__back { order: 0; align-self: flex-start; margin-bottom: 0; }
+  .ahead__title { order: 1; font-size: 40px; line-height: 1.1; letter-spacing: -0.8px; } /* heading/l (Figma 9124:755): Erode 40/1.1/-2 % */
+  .ahead__meta { order: 2; flex-direction: row; align-items: flex-start; justify-content: space-between; gap: 4px; margin-top: 0; font-size: 14px; }
+  .ahead__lead { order: 3; }
+  .ahead__author { order: 4; gap: 8px; margin-top: 0; }
+  .ahead .avatar { width: 40px; height: 40px; }
+  .ahead__who { gap: 4px; font-size: 14px; }
+  .ahead__who span { line-height: 1.5; } /* Figma 9124:723: Rolle in reading/xs-regular (14/1.5) */
+  .ahead__time { gap: 8px; }
+  .ahead__time .clock--l { display: none; }
+  .ahead__time .clock--s { display: block; }
+
+  .block { gap: 24px; }
+  .rich, .summary-item { font-size: 16px; letter-spacing: 0; }
+  .rich ul { padding-left: 24px; }
+
+  .block--summary { padding-right: 16px; padding-bottom: 24px; }
+  .box { padding: 24px 16px; }
+  .box--sources { padding-block: 48px; }
+  .box--summary .rich { max-width: none; }
+  .summary-item__num { width: 24px; height: 24px; font-size: 14px; }
+
+  .mistake { padding: 24px var(--gutter) 96px; }
+  .mistake__in > .btn { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition-duration: 0s !important; transition-delay: 0s !important; }
+}
+
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
