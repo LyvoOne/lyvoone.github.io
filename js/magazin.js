@@ -263,4 +263,27 @@
       location.href = 'mailto:hello@lyvo.one?subject=' + encodeURIComponent('Anmerkung zum Artikel: ' + title.trim()) + '&body=' + encodeURIComponent(body);
     });
   }
+
+  /* ── Newsletter (Figma 12796:330): ungültige Adresse zeigt den Fehler, eine gültige wird an
+        CleverReach gesendet (Double-Opt-in, weiter auf nl/email_confirmation_pending.html). ── */
+  var nlForm = document.getElementById('newsletter-form');
+  if (nlForm) {
+    nlForm.noValidate = true; // ohne JavaScript prüft der Browser selbst (required, type=email)
+    var nlField = nlForm.querySelector('.nlfield');
+    var nlInput = nlForm.querySelector('#nl-email');
+    var setError = function (on) {
+      nlField.classList.toggle('is-error', on);
+      if (on) { nlInput.setAttribute('aria-invalid', 'true'); nlInput.setAttribute('aria-describedby', 'nl-error'); }
+      else { nlInput.removeAttribute('aria-invalid'); nlInput.removeAttribute('aria-describedby'); }
+    };
+    nlInput.addEventListener('input', function () { setError(false); });
+    nlForm.addEventListener('submit', function (e) {
+      var v = nlInput.value.trim();
+      if (!v || !nlInput.checkValidity() || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) {
+        e.preventDefault();
+        setError(true);
+        nlInput.focus();
+      }
+    });
+  }
 })();

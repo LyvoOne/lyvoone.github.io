@@ -711,6 +711,18 @@ textarea.field__control { height: 136px; padding-block: 7px; resize: vertical; }
 .field.is-error .field__label, .field.is-error .field__control { color: var(--negative); }
 .field.is-error .field__error { display: block; }
 
+/* ───────── Newsletter: gemeinsam für Startseite und Artikel ───────── */
+
+/* Hinweis zur Abmeldung und Datenschutzerklärung (Figma 13084:2693: reading/xs-regular) */
+.nlnote { font-size: 14px; line-height: 1.5; color: var(--primary-subtle); }
+.nlnote a { text-decoration: underline; text-underline-position: from-font; }
+.nlnote a:hover { color: var(--primary); }
+/* Fehler (Figma 12796:330): nur die Meldung in negative, linksbündig unter dem Feld; Label und Feld bleiben */
+.nlfield.is-error .field__label { color: var(--primary); }
+.nlfield.is-error .field__control { color: var(--primary); }
+.nlfield.is-error .field__control:not(:hover):not(:focus) { background: var(--primary-5); }
+.nlfield .field__error { font-size: 16px; line-height: 1.5; text-align: left; }
+
 .btn {
   display: inline-flex;
   align-items: center;
