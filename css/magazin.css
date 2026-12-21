@@ -753,10 +753,35 @@ body:has(> main.nlsuccess) { display: flex; flex-direction: column; min-height: 
 .more { background: var(--primary); color: var(--inv); padding-bottom: 48px; }
 .more__head { padding-block: 48px; }
 
+/* ───────── Newsletter im Artikel ───────── */
+
+/* Spalte rechts (318px wie das Inhaltsverzeichnis) über Artikeltext und „Anmerkungen?“: der Kasten steht
+   unten, bündig mit dem Ende des Formulars „Anmerkungen?“ (Abstand unten wie .remark) */
+.aflow { position: relative; max-width: var(--page); margin-inline: auto; }
+.anews-rail {
+  position: absolute;
+  top: 0;
+  bottom: 192px;
+  right: var(--gutter);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 318px;
+  pointer-events: none;
+}
+.anews { display: flex; flex-direction: column; gap: 16px; pointer-events: auto; }
+.anews__text { font-size: 16px; line-height: 1.5; }
+.anews__form { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.anews__form > .field { width: 100%; }
+
 /* ───────── Tablet: kein Platz für das seitliche Inhaltsverzeichnis ───────── */
 
 @media (max-width: 1199px) {
   .toc-rail { display: none; }
+  /* Newsletter als eigener Abschnitt nach „Anmerkungen?“ */
+  .aflow .remark { padding-bottom: 48px; }
+  .anews-rail { position: static; display: block; width: auto; padding: 0 var(--gutter) 96px; }
+  .anews { max-width: 720px; }
   .mindex { display: flex; }
 }
 
@@ -832,7 +857,7 @@ body:has(> main.nlsuccess) { display: flex; flex-direction: column; min-height: 
   .summary-item__num { width: 24px; height: 24px; font-size: 14px; }
 
   .remark { padding: 24px var(--gutter) 96px; }
-  .remark__in > .btn { width: 100%; }
+  .remark__in > .btn, .anews__form > .btn { width: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
