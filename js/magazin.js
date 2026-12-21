@@ -160,7 +160,7 @@
     };
 
     // Lesefortschritt: startet, sobald die Zusammenfassung unter dem Header verschwunden ist,
-    // und steht auf 100 %, wenn „Fehler gefunden?“ am unteren Fensterrand ankommt.
+    // und steht auf 100 %, wenn „Anmerkungen?“ am unteren Fensterrand ankommt.
     var progress = document.querySelector('.progress');
     var summary = document.querySelector('.box--summary');
     var ending = document.querySelector('.mistake');
@@ -243,7 +243,7 @@
     });
   });
 
-  /* ── Formular „Fehler gefunden?“ (ohne Server: Hinweis per E-Mail an hello@lyvo.one) ── */
+  /* ── Formular „Anmerkungen?“ (ohne Server: Hinweis per E-Mail an hello@lyvo.one) ── */
   var form = document.getElementById('mistake-form');
   if (form) {
     form.noValidate = true; // ohne JavaScript prüft der Browser selbst (required)
@@ -260,7 +260,7 @@
       // Figma 9149:3652: „E-Mail senden“ öffnet das Mailprogramm mit vorbereiteter Nachricht
       var title = (document.querySelector('h1') || {}).textContent || document.title;
       var body = text.value.trim() + '\n\n—\nArtikel: ' + title.trim() + '\n' + location.href.split('#')[0];
-      location.href = 'mailto:hello@lyvo.one?subject=' + encodeURIComponent('Fehler im Artikel: ' + title.trim()) + '&body=' + encodeURIComponent(body);
+      location.href = 'mailto:hello@lyvo.one?subject=' + encodeURIComponent('Anmerkung zum Artikel: ' + title.trim()) + '&body=' + encodeURIComponent(body);
     });
   }
 })();
