@@ -195,6 +195,8 @@
       <form class="hnews__form" id="newsletter-form" method="post" action="https://flow.cleverreach.com/fl/0855bd9b-304c-4d16-8e0e-c4265d60e62f/confirm">
         <!-- Honeypot gegen Spam-Bots -->
         <input type="text" name="email_confirm" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none !important">
+        <!-- CleverReach-Datenfeld „anmeldeseite“: die Seite der Anmeldung -->
+        <input type="hidden" name="global.anmeldeseite" value="/">
         <div class="field hnews__field nlfield">
           <label class="field__label caps" for="nl-email">Deine E-Mail-Adresse</label>
           <input class="field__control" id="nl-email" name="email" type="email" autocomplete="email" required>
