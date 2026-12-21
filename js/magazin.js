@@ -163,7 +163,7 @@
     // und steht auf 100 %, wenn „Anmerkungen?“ am unteren Fensterrand ankommt.
     var progress = document.querySelector('.progress');
     var summary = document.querySelector('.box--summary');
-    var ending = document.querySelector('.mistake');
+    var ending = document.querySelector('.remark');
     var updateProgress = function (vh) {
       if (!progress) return;
       var y = window.scrollY;
@@ -244,7 +244,7 @@
   });
 
   /* ── Formular „Anmerkungen?“ (ohne Server: Hinweis per E-Mail an hello@lyvo.one) ── */
-  var form = document.getElementById('mistake-form');
+  var form = document.getElementById('remark-form');
   if (form) {
     form.noValidate = true; // ohne JavaScript prüft der Browser selbst (required)
     var field = form.querySelector('.field--required');
