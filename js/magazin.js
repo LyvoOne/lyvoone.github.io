@@ -275,7 +275,7 @@
   }
 
   /* ── Newsletter im Artikel: klebt ab 1200 × 800 px unten im Fenster (is-sticky, magazin.css). Das Inhaltsverzeichnis
-        wird so viel kürzer, und die Spalte des Newsletters beginnt so tief, dass immer 48px Abstand bleiben. ── */
+        wird so viel kürzer, und die Spalte des Newsletters beginnt so tief, dass immer --anews-gap Abstand bleibt. ── */
   var anews = document.querySelector('.anews');
   var toc = document.querySelector('.toc');
   if (anews && toc && window.ResizeObserver) {
@@ -284,9 +284,10 @@
     var makeRoom = function () {
       rail.classList.toggle('is-sticky', sticks.matches);
       if (sticks.matches) {
-        toc.style.setProperty('--anews-space', (anews.offsetHeight + parseFloat(getComputedStyle(anews).bottom) + 48) + 'px');
+        var gap = parseFloat(getComputedStyle(rail).getPropertyValue('--anews-gap'));
+        toc.style.setProperty('--anews-space', (anews.offsetHeight + parseFloat(getComputedStyle(anews).bottom) + gap) + 'px');
         // .toc-rail steht über .abody, das oben an .aflow (die Spalte) anschließt
-        rail.style.setProperty('--anews-top', (toc.parentElement.offsetTop + toc.offsetHeight + 48) + 'px');
+        rail.style.setProperty('--anews-top', (toc.parentElement.offsetTop + toc.offsetHeight + gap) + 'px');
       } else {
         toc.style.removeProperty('--anews-space');
         rail.style.removeProperty('--anews-top');
