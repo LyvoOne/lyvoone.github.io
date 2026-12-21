@@ -599,7 +599,7 @@ main.login { flex: 1; display: flex; align-items: center; justify-content: cente
   display: flex;
   flex-direction: column;
   gap: 4px;
-  max-height: calc(100vh - var(--header-h));
+  max-height: calc(100vh - var(--header-h) - var(--anews-space, 0px)); /* Platz für den klebenden Newsletter (magazin.js) */
   padding-top: 48px;
   overflow-y: auto;
   pointer-events: auto;
@@ -684,7 +684,7 @@ main.login { flex: 1; display: flex; align-items: center; justify-content: cente
 
 /* ───────── Formular „Anmerkungen?“ ───────── */
 
-.remark { padding: 48px var(--gutter) 192px; max-width: var(--page); margin-inline: auto; }
+.remark { padding: 48px var(--gutter) var(--remark-end, 192px); max-width: var(--page); margin-inline: auto; }
 .remark__in { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; max-width: 720px; }
 .remark__in[hidden] { display: none; }
 .remark__in > * { width: 100%; }
@@ -710,6 +710,18 @@ textarea.field__control { height: 136px; padding-block: 7px; resize: vertical; }
 .field__error { display: none; color: var(--negative); }
 .field.is-error .field__label, .field.is-error .field__control { color: var(--negative); }
 .field.is-error .field__error { display: block; }
+
+/* ───────── Newsletter: gemeinsam für Startseite und Artikel ───────── */
+
+/* Hinweis zur Abmeldung und Datenschutzerklärung (Figma 13084:2693: reading/xs-regular) */
+.nlnote { font-size: 14px; line-height: 1.5; color: var(--primary-subtle); }
+.nlnote a { text-decoration: underline; text-underline-position: from-font; }
+.nlnote a:hover { color: var(--primary); }
+/* Fehler (Figma 12796:330): nur die Meldung in negative, linksbündig unter dem Feld; Label und Feld bleiben */
+.nlfield.is-error .field__label { color: var(--primary); }
+.nlfield.is-error .field__control { color: var(--primary); }
+.nlfield.is-error .field__control:not(:hover):not(:focus) { background: var(--primary-5); }
+.nlfield .field__error { font-size: 16px; line-height: 1.5; text-align: left; }
 
 .btn {
   display: inline-flex;
@@ -741,10 +753,39 @@ body:has(> main.nlsuccess) { display: flex; flex-direction: column; min-height: 
 .more { background: var(--primary); color: var(--inv); padding-bottom: 48px; }
 .more__head { padding-block: 48px; }
 
+/* ───────── Newsletter im Artikel ───────── */
+
+/* Spalte rechts (318px wie das Inhaltsverzeichnis) über Artikeltext und „Anmerkungen?“: der Kasten steht
+   unten, bündig mit dem Ende des Formulars „Anmerkungen?“. --anews-gap: Abstand zum Inhaltsverzeichnis (magazin.js) */
+.aflow { --remark-end: 192px; --anews-gap: 48px; position: relative; max-width: var(--page); margin-inline: auto; }
+.anews-rail {
+  position: absolute;
+  top: 0;
+  bottom: var(--remark-end);
+  right: var(--gutter);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 318px;
+  pointer-events: none;
+}
+.anews { display: flex; flex-direction: column; gap: 16px; pointer-events: auto; }
+.anews__text { font-size: 16px; line-height: 1.5; }
+.anews__form { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.anews__form > .field { width: 100%; }
+/* Beim Lesen unten im Fenster: is-sticky setzt magazin.js, wenn es dem Inhaltsverzeichnis Platz gemacht hat;
+   die Spalte beginnt dann unter dem Inhaltsverzeichnis (--anews-top) */
+.anews-rail.is-sticky { top: var(--anews-top, 0px); }
+.anews-rail.is-sticky .anews { position: sticky; bottom: 32px; }
+
 /* ───────── Tablet: kein Platz für das seitliche Inhaltsverzeichnis ───────── */
 
 @media (max-width: 1199px) {
   .toc-rail { display: none; }
+  /* Newsletter als eigener Abschnitt nach „Anmerkungen?“ */
+  .aflow { --remark-end: 48px; }
+  .anews-rail { position: static; display: block; width: auto; padding: 0 var(--gutter) 96px; }
+  .anews { max-width: 720px; }
   .mindex { display: flex; }
 }
 
@@ -819,8 +860,8 @@ body:has(> main.nlsuccess) { display: flex; flex-direction: column; min-height: 
   .box--summary .rich { max-width: none; }
   .summary-item__num { width: 24px; height: 24px; font-size: 14px; }
 
-  .remark { padding: 24px var(--gutter) 96px; }
-  .remark__in > .btn { width: 100%; }
+  .remark { padding: 24px var(--gutter) var(--remark-end, 96px); }
+  .remark__in > .btn, .anews__form > .btn { width: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
