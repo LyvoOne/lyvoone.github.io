@@ -684,10 +684,10 @@ main.login { flex: 1; display: flex; align-items: center; justify-content: cente
 
 /* ───────── Formular „Anmerkungen?“ ───────── */
 
-.mistake { padding: 48px var(--gutter) 192px; max-width: var(--page); margin-inline: auto; }
-.mistake__in { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; max-width: 720px; }
-.mistake__in[hidden] { display: none; }
-.mistake__in > * { width: 100%; }
+.remark { padding: 48px var(--gutter) 192px; max-width: var(--page); margin-inline: auto; }
+.remark__in { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; max-width: 720px; }
+.remark__in[hidden] { display: none; }
+.remark__in > * { width: 100%; }
 .field { display: flex; flex-direction: column; gap: 8px; }
 .field__label { display: flex; gap: 4px; }
 .field__control {
@@ -723,7 +723,7 @@ textarea.field__control { height: 136px; padding-block: 7px; resize: vertical; }
   color: var(--inv);
   transition: background-color var(--ease);
 }
-.mistake__in > .btn { width: auto; }
+.remark__in > .btn { width: auto; }
 .btn:hover { background: var(--highlight); }
 /* Newsletter-Erfolg (Figma 13084:2724): Satz in heading/xl, Button „Zurück“, mittig */
 /* Mindesthöhe wie beim Login: Footer immer unten, Inhalt mittig dazwischen */
@@ -819,8 +819,8 @@ body:has(> main.nlsuccess) { display: flex; flex-direction: column; min-height: 
   .box--summary .rich { max-width: none; }
   .summary-item__num { width: 24px; height: 24px; font-size: 14px; }
 
-  .mistake { padding: 24px var(--gutter) 96px; }
-  .mistake__in > .btn { width: 100%; }
+  .remark { padding: 24px var(--gutter) 96px; }
+  .remark__in > .btn { width: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
