@@ -243,10 +243,23 @@
     });
   });
 
-  /* ── Formular „Anmerkungen?“ (ohne Server: Hinweis per E-Mail an hello@lyvo.one) ── */
-  var form = document.getElementById('remark-form');
-  if (form) {
-    form.noValidate = true; // ohne JavaScript prüft der Browser selbst (required)
+  /* ── Formular „Anmerkungen?“ am Ende jedes Artikels (ohne Server: Hinweis per E-Mail an hello@lyvo.one).
+        Steht nur hier und ersetzt den Link, den der Artikel ohne JavaScript zeigt. ── */
+  var remark = document.querySelector('.remark');
+  if (remark) {
+    remark.innerHTML =
+      '<form class="remark__in" novalidate>' +
+      '<h2 class="h2">Anmerkungen?</h2>' +
+      '<p class="rich">Hast du eine Idee, eine Frage oder hat dir etwas besonders gefallen? Wir freuen uns über deine Nachricht. ' +
+      'Auch wenn dir ein Fehler auffällt oder etwas fehlt, sag uns bitte Bescheid, damit wir es schnell korrigieren können.</p>' +
+      '<div class="field field--required">' +
+      '<label class="field__label caps" for="remark-text">Was ist dir aufgefallen?</label>' +
+      '<textarea class="field__control" id="remark-text" required></textarea>' +
+      '<p class="field__error">Bitte beschreibe kurz, was dir aufgefallen ist.</p>' +
+      '</div>' +
+      '<button class="btn caps" type="submit">E-Mail senden</button>' +
+      '</form>';
+    var form = remark.querySelector('form');
     var field = form.querySelector('.field--required');
     var text = field.querySelector('textarea');
     text.addEventListener('input', function () { field.classList.remove('is-error'); });
