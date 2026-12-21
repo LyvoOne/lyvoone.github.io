@@ -220,6 +220,16 @@
     });
   }
 
+  /* ── Zurück zur vorigen Seite (data-back), z. B. nach der Anmeldung zum Newsletter: CleverReach leitet ohne
+        eigenen Eintrag im Verlauf hierher. Ohne vorige Seite im Tab bleibt es beim Link (href). ── */
+  Array.prototype.slice.call(document.querySelectorAll('[data-back]')).forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      if (history.length < 2) return;
+      e.preventDefault();
+      history.back();
+    });
+  });
+
   /* ── Teilen ── */
   Array.prototype.slice.call(document.querySelectorAll('[data-share]')).forEach(function (btn) {
     btn.addEventListener('click', function () {
