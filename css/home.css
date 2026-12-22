@@ -294,7 +294,7 @@
 .hteam__head { display: flex; flex-direction: column; align-items: center; gap: 24px; }
 .hteam__eyebrow { color: var(--highlight); }
 .hteam__text { display: flex; flex-direction: column; gap: 16px; color: var(--primary-subtle); }
-.hteam__person { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.hteam__person { display: flex; flex-direction: column; align-items: center; gap: 16px; margin: 0; } /* figure: Browser-Standardrand entfernen */
 .hteam__avatar {
   position: relative;
   width: 96px;
