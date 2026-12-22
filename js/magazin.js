@@ -300,7 +300,7 @@
   }
 
   /* ── Newsletter (Figma 12796:330): ungültige Adresse zeigt den Fehler, eine gültige wird an
-        CleverReach gesendet (Double-Opt-in, weiter auf nl/email_confirmation_pending.html). ── */
+        CleverReach gesendet (Double-Opt-in, weiter auf newsletter/email_confirmation_pending.html). ── */
   var nlForm = document.getElementById('newsletter-form');
   if (nlForm) {
     nlForm.noValidate = true; // ohne JavaScript prüft der Browser selbst (required, type=email)
