@@ -687,6 +687,8 @@ main.login { flex: 1; display: flex; align-items: center; justify-content: cente
 /* Figma 13648:3267 „Anmerkungen?“ und 13707:1793 Newsletter: je 48px innen, der Newsletter schließt mit 192px zum Footer */
 .remark { padding: 48px var(--gutter); max-width: var(--page); margin-inline: auto; }
 .remark--newsletter { padding-bottom: 192px; }
+/* Linie über die volle Breite, 48px über der Überschrift (Figma 13707:1793) */
+.remark--newsletter::before { content: ""; display: block; height: 1px; margin-bottom: 48px; background: var(--primary-20); }
 .remark__in { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; max-width: 720px; }
 .remark__in[hidden] { display: none; }
 .remark__in > * { width: 100%; }
@@ -840,6 +842,7 @@ body:has(> main.nlsuccess) { display: flex; flex-direction: column; min-height: 
 
   .remark { padding: 24px var(--gutter); }
   .remark--newsletter { padding-bottom: 96px; }
+  .remark--newsletter::before { margin-bottom: 24px; }
   /* Figma 11137:9816 button size=small: 48px hoch, caps/m (12px), Breite nach Text */
   .remark .btn { height: 48px; font-size: 12px; letter-spacing: 1.2px; }
 }
