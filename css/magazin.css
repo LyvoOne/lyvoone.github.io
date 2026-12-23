@@ -840,7 +840,8 @@ body:has(> main.nlsuccess) { display: flex; flex-direction: column; min-height: 
 
   .remark { padding: 24px var(--gutter); }
   .remark--newsletter { padding-bottom: 96px; }
-  .remark__in > .btn, .anews__form > .btn { width: 100%; }
+  /* Figma 11137:9816 button size=small: 48px hoch, caps/m (12px), Breite nach Text */
+  .remark .btn { height: 48px; font-size: 12px; letter-spacing: 1.2px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
